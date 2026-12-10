@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IDB Desktop View Bridge</title>
+  <style>
+    body { width: 300px; margin: 0; padding: 14px; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; color: #0f172a; }
+    .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .ok { background: #dcfce7; color: #15803d; }
+    .off { background: #fee2e2; color: #b91c1c; }
+    .hint { font-size: 12px; color: #475569; line-height: 1.45; margin-bottom: 12px; }
+    button { width: 100%; cursor: pointer; background: #2563eb; color: #fff; border: 0; border-radius: 7px; padding: 8px 12px; font-size: 12px; font-weight: 500; }
+    button:hover { background: #1d4ed8; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <strong>IDB Desktop Bridge</strong>
+    <span id="status-badge" class="badge off">Disconnected</span>
+  </div>
+  <div id="info" class="hint">Checking connection to IDB Desktop View (127.0.0.1:45790)...</div>
+  <button id="btn-reconnect">Reconnect & Sync Tabs</button>
+  <script src="popup.js"></script>
+</body>
+</html>

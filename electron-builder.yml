@@ -1,0 +1,54 @@
+appId: com.idbcrud.desktopview
+productName: IDB Desktop View
+copyright: Copyright © 2026 IDB CRUD Contributors
+directories:
+  output: release
+files:
+  - dist-desktop/**/*
+  - dist-electron/**/*
+  - package.json
+extraResources:
+  - from: chrome-companion
+    to: chrome-companion
+    filter:
+      - '**/*'
+      - '!*.ts'
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  artifactName: '${productName}-Setup-${version}-${arch}.${ext}'
+portable:
+  artifactName: '${productName}-Portable-${version}-${arch}.${ext}'
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  artifactName: '${productName}-${version}-mac-${arch}.${ext}'
+linux:
+  category: Development
+  maintainer: IDB Desktop View
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  artifactName: '${productName}-${version}-linux-${arch}.${ext}'

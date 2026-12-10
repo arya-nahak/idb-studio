@@ -1,0 +1,22 @@
+{
+	"manifest_version": 3,
+	"name": "IDB Desktop View Bridge",
+	"description": "Connects your logged-in Chrome tabs to IDB Desktop View without a second login.",
+	"version": "1.0.0",
+	"permissions": ["tabs", "scripting", "alarms"],
+	"host_permissions": ["http://*/*", "https://*/*"],
+	"background": {
+		"service_worker": "background.js"
+	},
+	"content_scripts": [
+		{
+			"matches": ["http://*/*", "https://*/*"],
+			"js": ["content-bridge.js"],
+			"run_at": "document_idle"
+		}
+	],
+	"action": {
+		"default_popup": "popup.html",
+		"default_title": "IDB Desktop View Bridge"
+	}
+}
