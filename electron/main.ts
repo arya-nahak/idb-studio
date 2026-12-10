@@ -197,6 +197,7 @@ const guestPreloadPath = path.join(__dirname, 'guest-preload.cjs');
 const companionExtensionPath = app.isPackaged
 	? path.join(process.resourcesPath, 'chrome-companion')
 	: path.resolve(__dirname, '../chrome-companion');
+const appIconPath = path.resolve(__dirname, '../build/icon.png');
 
 function createWindow() {
 	mainWindow = new BrowserWindow({
@@ -205,6 +206,7 @@ function createWindow() {
 		minWidth: 960,
 		minHeight: 620,
 		title: 'IDB Desktop View',
+		icon: appIconPath,
 		webPreferences: {
 			preload: path.join(__dirname, 'main-preload.cjs'),
 			contextIsolation: true,

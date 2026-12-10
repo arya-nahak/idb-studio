@@ -3,6 +3,10 @@
 	"name": "IDB Desktop View Bridge",
 	"description": "Connects your logged-in Chrome tabs to IDB Desktop View without a second login.",
 	"version": "1.0.0",
+	"icons": {
+		"48": "icon48.png",
+		"128": "icon128.png"
+	},
 	"permissions": ["tabs", "scripting", "alarms"],
 	"host_permissions": ["http://*/*", "https://*/*"],
 	"background": {

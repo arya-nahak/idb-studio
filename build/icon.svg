@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="40" y1="30" x2="472" y2="482" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="52%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(150 130) rotate(45) scale(340)">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="strokeGlass" x1="64" y1="40" x2="448" y2="472" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="discTop" x1="156" y1="120" x2="356" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="discLayer" x1="156" y1="210" x2="356" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="310" y1="285" x2="416" y2="395" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#020617" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Squircle -->
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="url(#glow)"/>
+  <rect x="25.5" y="25.5" width="461" height="461" rx="110.5" stroke="url(#strokeGlass)" stroke-width="3"/>
+
+  <!-- Subtle Tech Grid Accent -->
+  <circle cx="385" cy="118" r="4" fill="#67E8F9" fill-opacity="0.45"/>
+  <circle cx="410" cy="118" r="4" fill="#818CF8" fill-opacity="0.35"/>
+  <circle cx="385" cy="143" r="4" fill="#818CF8" fill-opacity="0.25"/>
+
+  <!-- Modern Layered Database Stack -->
+  <g filter="url(#drop)">
+    <!-- Bottom Layer -->
+    <path d="M144 294V340C144 366.51 194.14 388 256 388C317.86 388 368 366.51 368 340V294C368 320.51 317.86 342 256 342C194.14 342 144 320.51 144 294Z" fill="url(#discLayer)" fill-opacity="0.72"/>
+    <path d="M144 294C144 320.51 194.14 342 256 342C317.86 342 368 320.51 368 294" stroke="#A5F3FC" stroke-opacity="0.35" stroke-width="2.5"/>
+
+    <!-- Middle Layer -->
+    <path d="M144 232V278C144 304.51 194.14 326 256 326C317.86 326 368 304.51 368 278V232C368 258.51 317.86 280 256 280C194.14 280 144 258.51 144 232Z" fill="url(#discLayer)" fill-opacity="0.88"/>
+    <path d="M144 232C144 258.51 194.14 280 256 280C317.86 280 368 258.51 368 232" stroke="#BAE6FD" stroke-opacity="0.45" stroke-width="2.5"/>
+
+    <!-- Top Cylinder + Cap -->
+    <path d="M144 170V214C144 240.51 194.14 262 256 262C317.86 262 368 240.51 368 214V170C368 196.51 317.86 218 256 218C194.14 218 144 196.51 144 170Z" fill="url(#discLayer)"/>
+    <ellipse cx="256" cy="170" rx="112" ry="48" fill="url(#discTop)"/>
+    <ellipse cx="256" cy="170" rx="108" ry="44" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="2"/>
+    <ellipse cx="256" cy="170" rx="64" ry="22" fill="#0F172A" fill-opacity="0.22"/>
+  </g>
+
+  <!-- Floating JSON / Studio Badge -->
+  <g filter="url(#drop)">
+    <rect x="302" y="294" width="118" height="118" rx="34" fill="#0F172A"/>
+    <rect x="304" y="296" width="114" height="114" rx="32" stroke="url(#badgeGrad)" stroke-width="4"/>
+    <!-- Crisp { } Braces -->
+    <path d="M348 328C340 328 336 332 336 340V346C336 350 333 353 329 353C333 353 336 356 336 360V366C336 374 340 378 348 378" stroke="#67E8F9" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M374 328C382 328 386 332 386 340V346C386 350 389 353 393 353C389 353 386 356 386 360V366C386 374 382 378 374 378" stroke="#818CF8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="361" cy="353" r="4.5" fill="#E0F2FE"/>
+  </g>
+</svg>
