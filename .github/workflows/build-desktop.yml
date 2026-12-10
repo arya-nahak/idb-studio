@@ -3,6 +3,8 @@ name: Build Desktop Installers (Multi-OS)
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
 
