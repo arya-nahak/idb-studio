@@ -1,6 +1,7 @@
 appId: com.idbcrud.desktopview
 productName: IDB Desktop View
 copyright: Copyright © 2026 IDB CRUD Contributors
+publish: null
 directories:
   output: release
 files:
@@ -14,6 +15,7 @@ extraResources:
       - '**/*'
       - '!*.ts'
 win:
+  icon: build/icon.png
   target:
     - target: nsis
       arch:
@@ -30,6 +32,7 @@ nsis:
 portable:
   artifactName: '${productName}-Portable-${version}-${arch}.${ext}'
 mac:
+  icon: build/icon.png
   category: public.app-category.developer-tools
   target:
     - target: dmg
@@ -42,8 +45,9 @@ mac:
         - arm64
   artifactName: '${productName}-${version}-mac-${arch}.${ext}'
 linux:
+  icon: build/icon.png
   category: Development
-  maintainer: IDB Desktop View
+  maintainer: 'IDB Studio <support@idbstudio.dev>'
   target:
     - target: AppImage
       arch:
