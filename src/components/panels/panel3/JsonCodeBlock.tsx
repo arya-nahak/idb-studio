@@ -11,19 +11,19 @@ function renderValueToken(valText: string) {
 	const hasTrailingComma = trimmed.endsWith(',');
 	const core = hasTrailingComma ? trimmed.slice(0, -1) : trimmed;
 
-	let colorClass = 'text-gray-800';
+	let colorClass = 'text-slate-700 dark:text-slate-300';
 	if (core.startsWith('"')) {
-		colorClass = 'text-amber-800';
+		colorClass = 'text-amber-700 dark:text-amber-300';
 	} else if (core === 'true' || core === 'false' || core === 'null') {
-		colorClass = 'font-medium text-indigo-600';
+		colorClass = 'font-medium text-indigo-600 dark:text-violet-400';
 	} else if (!Number.isNaN(Number(core)) && core.length > 0) {
-		colorClass = 'text-purple-600';
+		colorClass = 'text-purple-600 dark:text-emerald-400';
 	}
 
 	return (
 		<>
 			<span className={colorClass}>{core}</span>
-			{hasTrailingComma && <span className="text-gray-500">,</span>}
+			{hasTrailingComma && <span className="text-slate-400 dark:text-slate-500">,</span>}
 		</>
 	);
 }
@@ -68,8 +68,8 @@ function highlightJsonLine(line: string): preact.VNode {
 		return (
 			<>
 				<span>{indent}</span>
-				<span className="font-medium text-sky-700">{parsedKeyVal.keyStr}</span>
-				<span className="text-gray-500">: </span>
+				<span className="font-medium text-sky-700 dark:text-sky-300">{parsedKeyVal.keyStr}</span>
+				<span className="text-slate-400 dark:text-slate-500">: </span>
 				{renderValueToken(parsedKeyVal.valRest)}
 			</>
 		);
@@ -92,21 +92,21 @@ export function JsonCodeBlock({ json, editable = false, onChange }: Readonly<Jso
 				rows={Math.min(20, Math.max(8, lines.length + 1))}
 				value={json}
 				onChange={(e) => onChange?.((e.target as HTMLTextAreaElement).value)}
-				className="w-full rounded-lg border border-gray-200 bg-white p-3 font-mono text-[11px] leading-relaxed text-gray-800 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20"
+				className="w-full rounded-xl border border-slate-200 bg-white p-3 font-mono text-[11px] leading-relaxed text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-100 dark:focus:border-sky-500 dark:focus:ring-sky-500/20"
 			/>
 		);
 	}
 
 	return (
-		<div className="overflow-x-auto rounded-lg border border-gray-200/90 bg-gray-50/60 p-3 font-mono text-[11px] leading-relaxed select-text">
+		<div className="overflow-x-auto rounded-xl border border-slate-200/90 bg-slate-50/80 p-3 font-mono text-[11px] leading-relaxed select-text dark:border-slate-800 dark:bg-[#090d16]">
 			<table className="w-full border-collapse">
 				<tbody>
 					{lines.map((line, idx) => (
-						<tr key={idx} className="hover:bg-gray-100/40">
-							<td className="w-8 select-none pr-3 text-right font-mono text-gray-300">
+						<tr key={idx} className="hover:bg-slate-200/40 dark:hover:bg-slate-800/40">
+							<td className="w-8 select-none pr-3 text-right font-mono text-slate-300 dark:text-slate-600">
 								{idx + 1}
 							</td>
-							<td className="pl-2 whitespace-pre text-gray-800 font-mono">
+							<td className="pl-2 whitespace-pre text-slate-800 font-mono dark:text-slate-200">
 								{highlightJsonLine(line)}
 							</td>
 						</tr>

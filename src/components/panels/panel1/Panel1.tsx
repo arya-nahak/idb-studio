@@ -153,15 +153,15 @@ export function Panel1() {
 					<DropdownMenuTrigger asChild>
 						<button
 							type="button"
-							className="group flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-gray-100/70"
+							className="group flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-slate-200/60 dark:hover:bg-slate-800/70"
 						>
 							<div className="flex min-w-0 items-center gap-2">
-								<CurrentIcon className="size-4 shrink-0 text-gray-800" strokeWidth={2} />
-								<span className="truncate text-sm font-semibold tracking-tight text-gray-900">
+								<CurrentIcon className="size-4 shrink-0 text-blue-600 dark:text-sky-400" strokeWidth={2} />
+								<span className="truncate text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
 									{currentStorageLabel}
 								</span>
 							</div>
-							<ChevronDown className="size-4 shrink-0 text-gray-500 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+							<ChevronDown className="size-4 shrink-0 text-slate-400 transition-transform duration-200 group-data-[state=open]:rotate-180 dark:text-slate-500" />
 						</button>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent className="w-52" align="start">
@@ -169,8 +169,8 @@ export function Panel1() {
 							onClick={() => handleSelectStorageCategory('indexedDb')}
 							className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-2 ${
 								selectedStorageCategory === 'indexedDb'
-									? 'bg-blue-50/70 font-medium text-blue-600'
-									: 'text-gray-700'
+									? 'bg-blue-500/10 font-medium text-blue-600 dark:bg-sky-500/15 dark:text-sky-300'
+									: 'text-slate-700 dark:text-slate-300'
 							}`}
 						>
 							<div className="flex items-center gap-2">
@@ -178,15 +178,15 @@ export function Panel1() {
 								<span>IndexedDB</span>
 							</div>
 							{selectedStorageCategory === 'indexedDb' && (
-								<CheckIcon className="size-3.5 text-blue-600" />
+								<CheckIcon className="size-3.5 text-blue-600 dark:text-sky-400" />
 							)}
 						</DropdownMenuItem>
 						<DropdownMenuItem
 							onClick={() => handleSelectStorageCategory('Local storage')}
 							className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-2 ${
 								selectedStorageCategory === 'Local storage'
-									? 'bg-blue-50/70 font-medium text-blue-600'
-									: 'text-gray-700'
+									? 'bg-blue-500/10 font-medium text-blue-600 dark:bg-sky-500/15 dark:text-sky-300'
+									: 'text-slate-700 dark:text-slate-300'
 							}`}
 						>
 							<div className="flex items-center gap-2">
@@ -194,15 +194,15 @@ export function Panel1() {
 								<span>Local Storage</span>
 							</div>
 							{selectedStorageCategory === 'Local storage' && (
-								<CheckIcon className="size-3.5 text-blue-600" />
+								<CheckIcon className="size-3.5 text-blue-600 dark:text-sky-400" />
 							)}
 						</DropdownMenuItem>
 						<DropdownMenuItem
 							onClick={() => handleSelectStorageCategory('Session storage')}
 							className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-2 ${
 								selectedStorageCategory === 'Session storage'
-									? 'bg-blue-50/70 font-medium text-blue-600'
-									: 'text-gray-700'
+									? 'bg-blue-500/10 font-medium text-blue-600 dark:bg-sky-500/15 dark:text-sky-300'
+									: 'text-slate-700 dark:text-slate-300'
 							}`}
 						>
 							<div className="flex items-center gap-2">
@@ -210,7 +210,7 @@ export function Panel1() {
 								<span>Session Storage</span>
 							</div>
 							{selectedStorageCategory === 'Session storage' && (
-								<CheckIcon className="size-3.5 text-blue-600" />
+								<CheckIcon className="size-3.5 text-blue-600 dark:text-sky-400" />
 							)}
 						</DropdownMenuItem>
 					</DropdownMenuContent>
@@ -218,9 +218,9 @@ export function Panel1() {
 			</div>
 
 			{/* Search Row + Refresh Button */}
-			<div className="flex items-center gap-1.5 px-4 pb-2">
+			<div className="flex items-center gap-1.5 px-3 pb-2">
 				<div className="relative flex flex-1 items-center">
-					<Search className="absolute left-2.5 size-3.5 text-gray-400" />
+					<Search className="absolute left-2.5 size-3.5 text-slate-400 dark:text-slate-500" />
 					<input
 						type="text"
 						value={searchQuery}
@@ -232,14 +232,14 @@ export function Panel1() {
 							}
 						}}
 						placeholder={searchPlaceholder}
-						className="w-full rounded-md border border-gray-200 bg-gray-50/60 py-1.5 pr-3 pl-8 text-xs text-gray-800 placeholder:text-gray-400 outline-none transition-colors hover:bg-gray-50 focus:border-blue-500 focus:bg-white focus:ring-1 focus:ring-blue-500/20"
+						className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-800 placeholder:text-slate-400 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:ring-sky-500/20"
 					/>
 				</div>
 				<Tooltip content={refreshTooltip}>
 					<button
 						type="button"
 						onClick={() => void handleRefresh()}
-						className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md border border-gray-200 bg-white text-gray-500 shadow-2xs transition-colors hover:bg-gray-50 hover:text-gray-800"
+						className="flex size-7.5 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
 					>
 						<RotateCw className="size-3.5" />
 					</button>
@@ -263,12 +263,12 @@ export function Panel1() {
 								});
 								void loadTable();
 							}}
-							className={`group relative flex w-full cursor-pointer items-center justify-between overflow-hidden rounded-md py-1.5 pr-3 pl-2 text-xs transition-colors ${
+							className={`group relative flex w-full cursor-pointer items-center justify-between overflow-hidden rounded-lg py-1.5 pr-3 pl-2.5 text-xs transition-colors ${
 								selectedDbType === 'storage' &&
 								selectedDatabase === selectedStorageCategory &&
 								state.database.table.value === targetOrigin
-									? 'bg-blue-50/90 font-medium text-blue-600'
-									: 'text-gray-700 hover:bg-gray-100/70 hover:text-gray-900'
+									? 'bg-blue-500/10 font-medium text-blue-600 dark:bg-sky-500/15 dark:text-sky-300'
+									: 'text-slate-700 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
 							}`}
 						>
 							<div className="flex min-w-0 items-center gap-2">
@@ -277,8 +277,8 @@ export function Panel1() {
 										selectedDbType === 'storage' &&
 										selectedDatabase === selectedStorageCategory &&
 										state.database.table.value === targetOrigin
-											? 'text-blue-600'
-											: 'text-gray-500'
+											? 'text-blue-600 dark:text-sky-400'
+											: 'text-slate-500 dark:text-slate-400'
 									}`}
 									strokeWidth={1.75}
 								/>
@@ -287,7 +287,7 @@ export function Panel1() {
 							{selectedDbType === 'storage' &&
 								selectedDatabase === selectedStorageCategory &&
 								state.database.table.value === targetOrigin && (
-									<span className="absolute inset-y-0 right-0 w-[2.5px] bg-blue-600" />
+									<span className="absolute inset-y-1 right-0 w-[3px] rounded-l-full bg-blue-600 dark:bg-sky-400" />
 								)}
 						</button>
 					</div>

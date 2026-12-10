@@ -56,33 +56,33 @@ export function TableFilterBar<TData>({
 
 	return (
 		<div className="flex shrink-0 flex-wrap items-center gap-2 text-xs animate-in fade-in slide-in-from-top-1">
-			<span className="shrink-0 font-medium text-gray-600">Filter column:</span>
+			<span className="shrink-0 font-medium text-slate-600 dark:text-slate-300">Filter column:</span>
 
-			{/* Column selector styled like Panel 1 storage/database dropdown */}
+			{/* Column selector */}
 			<div className="relative flex shrink-0 items-center">
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
 						<button
 							type="button"
-							className={`group flex h-8 w-[150px] cursor-pointer items-center justify-between rounded-lg border bg-white px-2.5 text-xs shadow-2xs transition-colors outline-none ${
+							className={`group flex h-8 w-[150px] cursor-pointer items-center justify-between rounded-lg border bg-white px-2.5 text-xs shadow-2xs transition-colors outline-none dark:bg-[#0f1623] ${
 								hasColumnError
 									? 'border-red-400 hover:border-red-500'
-									: 'border-gray-200 hover:border-gray-300 hover:bg-gray-50/50'
+									: 'border-slate-200 hover:border-slate-300 dark:border-slate-800 dark:hover:border-slate-700'
 							}`}
 						>
 							<span
 								className={`truncate text-left ${
-									filterColumn ? 'font-medium text-gray-800' : 'text-gray-400'
+									filterColumn ? 'font-medium text-slate-800 dark:text-slate-100' : 'text-slate-400 dark:text-slate-500'
 								}`}
 							>
 								{selectedColumnLabel}
 							</span>
-							<ChevronDown className="size-3.5 shrink-0 text-gray-400 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+							<ChevronDown className="size-3.5 shrink-0 text-slate-400 transition-transform duration-200 group-data-[state=open]:rotate-180" />
 						</button>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent className="w-[180px] max-h-60 overflow-y-auto p-1" align="start">
 						{columns.length === 0 ? (
-							<div className="px-2 py-1.5 text-xs text-gray-400 select-none">
+							<div className="px-2 py-1.5 text-xs text-slate-400 select-none">
 								No columns available
 							</div>
 						) : (
@@ -95,13 +95,13 @@ export function TableFilterBar<TData>({
 										onClick={() => setFilterColumn(isSelected ? '' : col)}
 										className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-1.5 text-xs rounded-md transition-colors ${
 											isSelected
-												? 'bg-blue-50/80 font-medium text-blue-600'
-												: 'text-gray-700 hover:bg-gray-100/70 hover:text-gray-900'
+												? 'bg-blue-500/10 font-medium text-blue-600 dark:bg-sky-500/15 dark:text-sky-300'
+												: 'text-slate-700 dark:text-slate-300'
 										}`}
 									>
 										<span className="truncate">{displayName}</span>
 										{isSelected && (
-											<CheckIcon className="size-3.5 text-blue-600 shrink-0" />
+											<CheckIcon className="size-3.5 text-blue-600 dark:text-sky-400 shrink-0" />
 										)}
 									</DropdownMenuItem>
 								);
@@ -111,7 +111,7 @@ export function TableFilterBar<TData>({
 				</DropdownMenu>
 			</div>
 
-			{/* Filter value input with error border when typing without column selected */}
+			{/* Filter value input */}
 			<input
 				type="text"
 				placeholder="Filter value..."
@@ -123,10 +123,10 @@ export function TableFilterBar<TData>({
 						handleApply();
 					}
 				}}
-				className={`h-8 min-w-[120px] flex-1 rounded-lg border bg-white px-3 text-xs text-gray-800 shadow-2xs outline-none transition-all placeholder:text-gray-400 ${
+				className={`h-8 min-w-[120px] flex-1 rounded-lg border bg-white px-3 text-xs text-slate-800 shadow-2xs outline-none transition-all placeholder:text-slate-400 dark:bg-[#0f1623] dark:text-slate-200 dark:placeholder:text-slate-500 ${
 					hasColumnError
 						? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500/20'
-						: 'border-gray-200 hover:border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/20'
+						: 'border-slate-200 hover:border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-800 dark:focus:border-sky-500 dark:focus:ring-sky-500/20'
 				}`}
 			/>
 
@@ -137,8 +137,8 @@ export function TableFilterBar<TData>({
 				disabled={hasColumnError || !filterColumn}
 				className={`flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-lg px-3.5 text-xs font-medium shadow-2xs transition-colors ${
 					hasColumnError || !filterColumn
-						? 'bg-blue-600/50 text-white/80 cursor-not-allowed'
-						: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800'
+						? 'bg-blue-600/50 text-white/80 cursor-not-allowed dark:bg-sky-500/40'
+						: 'bg-blue-600 text-white hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400'
 				}`}
 			>
 				Apply
@@ -148,7 +148,7 @@ export function TableFilterBar<TData>({
 			<button
 				type="button"
 				onClick={handleClear}
-				className="flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-lg px-2.5 text-xs font-medium text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800"
+				className="flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-lg px-2.5 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
 			>
 				Clear
 			</button>
@@ -157,7 +157,7 @@ export function TableFilterBar<TData>({
 			<button
 				type="button"
 				onClick={onClose}
-				className="ml-auto flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-200/60 hover:text-gray-700"
+				className="ml-auto flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-200/60 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
 			>
 				<X className="size-3.5" />
 			</button>

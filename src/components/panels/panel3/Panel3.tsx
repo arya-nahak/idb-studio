@@ -60,8 +60,8 @@ export function Panel3() {
 
 	if (!selectedTable || selectedRows.length === 0 || !primaryRecord) {
 		return (
-			<div className="flex h-full flex-col items-center justify-center p-6 text-center select-none">
-				<p className="text-xs text-gray-400">Select a record to view details</p>
+			<div className="flex h-full flex-col items-center justify-center p-6 text-center select-none dark:bg-[#0f1623]">
+				<p className="text-xs text-slate-400 dark:text-slate-500">Select a record to view JSON details</p>
 			</div>
 		);
 	}
@@ -72,19 +72,19 @@ export function Panel3() {
 	);
 
 	return (
-		<div className="flex h-full flex-col overflow-hidden bg-white select-none">
+		<div className="flex h-full flex-col overflow-hidden bg-white select-none dark:bg-[#0f1623]">
 			{/* Panel Header */}
-			<div className="flex h-11 shrink-0 items-center justify-between border-b border-gray-100 px-4 bg-white">
+			<div className="flex h-11 shrink-0 items-center justify-between border-b border-slate-200/80 bg-slate-50/70 px-4 dark:border-slate-800 dark:bg-[#111927]">
 				<div className="flex items-center gap-2">
-					<h3 className="text-sm font-semibold tracking-tight text-gray-900">Selected Record</h3>
-					<span className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-gray-500">
+					<h3 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">Selected Record</h3>
+					<span className="rounded-md bg-blue-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-blue-600 dark:bg-sky-500/15 dark:text-sky-400">
 						JSON
 					</span>
 				</div>
 				<button
 					type="button"
 					onClick={handleClose}
-					className="flex size-6 cursor-pointer items-center justify-center rounded text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
+					className="flex size-6 cursor-pointer items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-200/60 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
 					title="Close panel"
 				>
 					<X className="size-4" />
@@ -118,7 +118,7 @@ export function Panel3() {
 							</Button>
 							<Button
 								size="sm"
-								className="h-7 cursor-pointer bg-blue-600 text-xs text-white hover:bg-blue-700"
+								className="h-7 cursor-pointer bg-blue-600 text-xs text-white hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
 								onClick={() => void handleSaveEdit()}
 							>
 								Save Record
@@ -129,16 +129,16 @@ export function Panel3() {
 							<button
 								type="button"
 								onClick={() => void handleCopyAllJson()}
-								className="flex cursor-pointer items-center gap-1.5 rounded-md border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 shadow-2xs transition-colors hover:bg-gray-50"
+								className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
 							>
 								{jsonCopied ? (
 									<>
-										<Check className="size-3.5 text-emerald-600" />
-										<span className="text-emerald-600">Copied</span>
+										<Check className="size-3.5 text-emerald-500" />
+										<span className="text-emerald-500">Copied</span>
 									</>
 								) : (
 									<>
-										<Copy className="size-3.5 text-gray-600" />
+										<Copy className="size-3.5 text-slate-500 dark:text-slate-400" />
 										<span>Copy JSON</span>
 									</>
 								)}
@@ -147,9 +147,9 @@ export function Panel3() {
 							<button
 								type="button"
 								onClick={() => setIsEditing(true)}
-								className="flex cursor-pointer items-center gap-1.5 rounded-md border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 shadow-2xs transition-colors hover:bg-gray-50"
+								className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
 							>
-								<Edit3 className="size-3.5 text-gray-600" />
+								<Edit3 className="size-3.5 text-slate-500 dark:text-slate-400" />
 								<span>Edit</span>
 							</button>
 						</>

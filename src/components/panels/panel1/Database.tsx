@@ -80,22 +80,22 @@ export function Database({ dbName, selectedDbType, filterQuery = '' }: Readonly<
 		<div className="mb-0.5">
 			<button
 				type="button"
-				className="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1.5 text-xs text-gray-700 transition-colors hover:bg-gray-100/70"
+				className="flex w-full cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-slate-700 transition-colors hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/70"
 				onClick={() => setOpen(!open)}
 			>
-				<span className="text-gray-400">
+				<span className="text-slate-400 dark:text-slate-500">
 					{open ? (
 						<ChevronDown className="size-3.5 shrink-0" strokeWidth={1.75} />
 					) : (
 						<ChevronRight className="size-3.5 shrink-0" strokeWidth={1.75} />
 					)}
 				</span>
-				<DbIcon className="size-3.5 shrink-0 text-gray-500" strokeWidth={1.75} />
-				<span className="truncate font-medium text-gray-800">{dbName}</span>
+				<DbIcon className="size-3.5 shrink-0 text-blue-600 dark:text-sky-400" strokeWidth={1.75} />
+				<span className="truncate font-medium text-slate-800 dark:text-slate-100">{dbName}</span>
 			</button>
 
 			{open && (
-				<div className="ml-3.5 space-y-0.5 border-l border-gray-100 pl-2">
+				<div className="ml-3.5 space-y-0.5 border-l border-slate-200/80 pl-2 dark:border-slate-800">
 					{filteredTables.length > 0 ? (
 						filteredTables.map((table) => {
 							// Check if this table looks like a grouped folder (e.g. databases/logs or just table)
@@ -109,9 +109,9 @@ export function Database({ dbName, selectedDbType, filterQuery = '' }: Readonly<
 										<button
 											type="button"
 											onClick={() => toggleFolder(folder)}
-											className="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-xs text-gray-600 hover:bg-gray-100/70"
+											className="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-xs text-slate-600 hover:bg-slate-200/60 dark:text-slate-400 dark:hover:bg-slate-800/70"
 										>
-											<span className="text-gray-400">
+											<span className="text-slate-400 dark:text-slate-500">
 												{isFolderOpen ? (
 													<ChevronDown className="size-3 shrink-0" strokeWidth={1.75} />
 												) : (
@@ -119,14 +119,14 @@ export function Database({ dbName, selectedDbType, filterQuery = '' }: Readonly<
 												)}
 											</span>
 											{isFolderOpen ? (
-												<FolderOpen className="size-3.5 text-gray-400" strokeWidth={1.75} />
+												<FolderOpen className="size-3.5 text-slate-400 dark:text-slate-500" strokeWidth={1.75} />
 											) : (
-												<Folder className="size-3.5 text-gray-400" strokeWidth={1.75} />
+												<Folder className="size-3.5 text-slate-400 dark:text-slate-500" strokeWidth={1.75} />
 											)}
 											<span className="truncate">{folder}</span>
 										</button>
 										{isFolderOpen && (
-											<div className="ml-4 border-l border-gray-100 pl-1.5">
+											<div className="ml-4 border-l border-slate-200/80 pl-1.5 dark:border-slate-800">
 												<Table table={table} dbName={dbName} />
 											</div>
 										)}

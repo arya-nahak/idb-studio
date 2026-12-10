@@ -28,11 +28,11 @@ export function ColumnToggle<TData>({ table, isCompact = false }: Readonly<Colum
 				<DropdownMenuTrigger asChild>
 					<button
 						type="button"
-						className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 shadow-2xs transition-colors hover:bg-gray-50 shrink-0 ${
+						className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 ${
 							isCompact ? 'size-8 px-0' : 'px-2.5'
 						}`}
 					>
-						<Columns3 className="size-3.5 text-gray-600" />
+						<Columns3 className="size-3.5 text-slate-500 dark:text-slate-400" />
 						{!isCompact && <span>Columns</span>}
 					</button>
 				</DropdownMenuTrigger>

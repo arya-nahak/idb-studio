@@ -157,8 +157,8 @@ export function DataTable<TData, TValue>({
 	const hasRows = (table.getRowModel().rows?.length ?? 0) > 0;
 
 	return (
-		<div className="relative flex h-full flex-col min-w-0 bg-white">
-			{/* Top Header Toolbar: Spans full width across table and inspector (no divider) */}
+		<div className="relative flex h-full flex-col min-w-0 bg-slate-50/70 dark:bg-[#090d16]">
+			{/* Top Header Toolbar: Spans full width across table and inspector */}
 			<TableToolbar
 				table={table}
 				isFilterOpen={isFilterOpen}
@@ -166,7 +166,7 @@ export function DataTable<TData, TValue>({
 			/>
 
 			{/* Content Area with the two separate rounded bordered boxes */}
-			<div className="flex-1 min-h-0 px-4 pt-1.5 pb-3 min-w-0">
+			<div className="flex-1 min-h-0 px-4 pt-2 pb-3 min-w-0">
 				<ResizablePanelGroup direction="horizontal" className="h-full w-full">
 					{/* Center Pane: Table Area */}
 					<ResizablePanel defaultSize={68} minSize={35} className="min-w-0">
@@ -185,7 +185,7 @@ export function DataTable<TData, TValue>({
 							)}
 
 							{/* Table Box */}
-							<div className="relative flex flex-1 min-h-0 flex-col overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-2xs">
+							<div className="relative flex flex-1 min-h-0 flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800/90 dark:bg-[#0f1623]">
 								{/* Table Content Area */}
 								<div className="relative min-h-0 flex-1 overflow-auto flex flex-col">
 									{isLoading && <Loader />}
@@ -195,14 +195,14 @@ export function DataTable<TData, TValue>({
 										}`}
 									>
 										{columns.length > 0 && (
-											<TableHeader className="sticky top-0 z-10 border-b border-gray-100 bg-white">
+											<TableHeader className="sticky top-0 z-10 border-b border-slate-200/80 bg-slate-50/95 backdrop-blur-sm dark:border-slate-800 dark:bg-[#111927]/95">
 												{table.getHeaderGroups().map((headerGroup) => (
-													<TableRow key={headerGroup.id} className="h-11 border-b border-gray-100">
+													<TableRow key={headerGroup.id} className="h-11 border-b border-slate-200/80 dark:border-slate-800">
 														{headerGroup.headers.map((header) => {
 															return (
 																<TableHead
 																	key={header.id}
-																	className="h-11 px-4 py-2 text-xs font-semibold text-gray-700 select-none bg-white"
+																	className="h-11 px-4 py-2 text-xs font-semibold text-slate-700 select-none bg-transparent dark:text-slate-300"
 																>
 																	{header.isPlaceholder
 																		? null
@@ -225,8 +225,8 @@ export function DataTable<TData, TValue>({
 														onClick={() => row.toggleSelected()}
 														className={`cursor-pointer transition-colors ${
 															isSelected
-																? '!border-l-[3px] !border-l-blue-600 bg-[#f0f4ff]/80 hover:bg-[#ebf1ff]'
-																: 'border-b !border-l-[3px] border-gray-100 !border-l-transparent hover:bg-gray-50/70'
+																? '!border-l-[3px] !border-l-blue-600 bg-blue-50/90 hover:bg-blue-50 dark:!border-l-sky-400 dark:bg-sky-500/12 dark:hover:bg-sky-500/18'
+																: 'border-b !border-l-[3px] border-slate-100 !border-l-transparent hover:bg-slate-50/80 dark:border-slate-800/70 dark:hover:bg-slate-800/40'
 														}`}
 													>
 														{row.getVisibleCells().map((cell) => (
@@ -241,7 +241,7 @@ export function DataTable<TData, TValue>({
 											<TableRow className="h-full hover:bg-transparent">
 												<TableCell
 													colSpan={Math.max(columns.length, 1)}
-													className="h-full text-center text-xs text-gray-400 align-middle"
+													className="h-full text-center text-xs text-slate-400 align-middle dark:text-slate-500"
 												>
 													No records found.
 												</TableCell>
@@ -261,13 +261,13 @@ export function DataTable<TData, TValue>({
 					</ResizablePanel>
 
 					{/* Resizable Divider Handle between Table Box and Inspector Box */}
-					<ResizableHandle className="w-2.5 mx-0.5 cursor-col-resize flex items-center justify-center transition-colors hover:bg-blue-100/50 rounded-full group">
-						<div className="w-1 h-6 rounded-full bg-gray-300 group-hover:bg-blue-500 transition-colors" />
+					<ResizableHandle className="w-2.5 mx-0.5 cursor-col-resize flex items-center justify-center transition-colors hover:bg-blue-500/10 rounded-full group dark:hover:bg-sky-500/15">
+						<div className="w-1 h-6 rounded-full bg-slate-300 group-hover:bg-blue-500 transition-colors dark:bg-slate-700 dark:group-hover:bg-sky-400" />
 					</ResizableHandle>
 
 					{/* Right Pane: Selected Record Inspector Box */}
 					<ResizablePanel defaultSize={32} minSize={20} maxSize={50} className="min-w-0">
-						<div className="flex h-full flex-col rounded-xl border border-gray-200/90 bg-white shadow-2xs overflow-hidden">
+						<div className="flex h-full flex-col rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden dark:border-slate-800/90 dark:bg-[#0f1623]">
 							<Panel3 />
 						</div>
 					</ResizablePanel>

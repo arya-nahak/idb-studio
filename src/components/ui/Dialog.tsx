@@ -200,7 +200,7 @@ function DialogContent({
 				role="dialog"
 				aria-modal="true"
 				className={cn(
-					'fixed inset-0 m-auto flex flex-col gap-4 rounded-xl border border-gray-200 bg-white p-6 shadow-2xl outline-none! max-w-lg overflow-y-auto',
+					'fixed inset-0 m-auto flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl outline-none! max-w-lg overflow-y-auto dark:border-slate-800 dark:bg-[#0f1623] dark:text-slate-100',
 					className
 				)}
 				style={{
@@ -227,7 +227,7 @@ function DialogContent({
 					className="absolute top-4 right-4 cursor-pointer rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-hidden disabled:pointer-events-none"
 					aria-label="Close"
 				>
-					<XIcon className="size-4 text-gray-500 hover:text-gray-900" />
+					<XIcon className="size-4 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100" />
 					<span className="sr-only">Close</span>
 				</button>
 			</div>
@@ -259,7 +259,7 @@ function DialogTitle({ className, ...props }: Readonly<React.ComponentProps<'h2'
 	return (
 		<h2
 			data-slot="dialog-title"
-			className={cn('text-lg leading-none font-semibold text-gray-900', className)}
+			className={cn('text-lg leading-none font-semibold text-slate-900 dark:text-slate-100', className)}
 			{...props}
 		/>
 	);
@@ -272,7 +272,7 @@ function DialogDescription({
 	return (
 		<p
 			data-slot="dialog-description"
-			className={cn('text-sm text-gray-500', className)}
+			className={cn('text-sm text-slate-500 dark:text-slate-400', className)}
 			{...props}
 		/>
 	);

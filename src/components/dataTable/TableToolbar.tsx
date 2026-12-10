@@ -52,7 +52,7 @@ export function TableToolbar<TData>({
 		if (!toolbarRef.current) return;
 		const observer = new ResizeObserver((entries) => {
 			for (const entry of entries) {
-				setIsCompact(entry.contentRect.width < 620);
+				setIsCompact(entry.contentRect.width < 680);
 			}
 		});
 		observer.observe(toolbarRef.current);
@@ -99,12 +99,12 @@ export function TableToolbar<TData>({
 	const hasActiveFilter = state.dataTable.query.filter.value.length > 0;
 
 	return (
-		<div ref={toolbarRef} className="@container bg-white select-none">
+		<div ref={toolbarRef} className="@container border-b border-slate-200/70 bg-white/70 backdrop-blur-sm select-none dark:border-slate-800/80 dark:bg-[#0d1320]/70">
 			{/* Main Toolbar Row: Search on Left, Action Buttons immediately next to it */}
-			<div className="flex h-13 shrink-0 items-center gap-3.5 px-4 min-w-0">
+			<div className="flex h-13 shrink-0 items-center gap-2.5 px-4 min-w-0">
 				{/* Left section: Search records input */}
-				<div className="relative w-56 shrink-0">
-					<Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-gray-400" />
+				<div className="relative min-w-28 flex-1 max-w-52">
+					<Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
 					<input
 						type="text"
 						value={state.dataTable.searchTerm.value}
@@ -112,11 +112,11 @@ export function TableToolbar<TData>({
 							state.dataTable.searchTerm.value = (e.target as HTMLInputElement).value;
 						}}
 						placeholder="Search records..."
-						className="h-8 w-full rounded-lg border border-gray-200 bg-white py-1.5 pr-2.5 pl-8 text-xs text-gray-800 shadow-2xs placeholder:text-gray-400 outline-none transition-all hover:bg-gray-50/50 focus:border-blue-500 focus:bg-white focus:ring-1 focus:ring-blue-500/20"
+						className="h-8 w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-2.5 pl-8 text-xs text-slate-800 shadow-2xs placeholder:text-slate-400 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:ring-sky-500/20"
 					/>
 				</div>
 
-				{/* Right section: Responsive Action Buttons (placed near search, flowing to the right) */}
+				{/* Right section: Responsive Action Buttons */}
 				<div className="flex shrink-0 items-center gap-2">
 					{/* Filter Button */}
 					<Tooltip content="Filter records" side="bottom">
@@ -127,8 +127,8 @@ export function TableToolbar<TData>({
 								isCompact ? 'size-8 px-0' : 'px-2.5'
 							} ${
 								hasActiveFilter || isFilterOpen
-									? 'border-blue-500 bg-blue-50/80 text-blue-600'
-									: 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+									? 'border-blue-500/50 bg-blue-500/10 text-blue-600 dark:border-sky-500/50 dark:bg-sky-500/15 dark:text-sky-300'
+									: 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
 							}`}
 						>
 							<ListFilter className="size-3.5" />
@@ -141,11 +141,11 @@ export function TableToolbar<TData>({
 						<button
 							type="button"
 							onClick={() => setIsCreateOpen(true)}
-							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 shadow-2xs transition-colors hover:bg-gray-50 shrink-0 ${
+							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 ${
 								isCompact ? 'size-8 px-0' : 'px-2.5'
 							}`}
 						>
-							<Plus className="size-3.5 text-gray-600" />
+							<Plus className="size-3.5 text-blue-600 dark:text-sky-400" />
 							{!isCompact && <span>Add</span>}
 						</button>
 					</Tooltip>
@@ -158,11 +158,11 @@ export function TableToolbar<TData>({
 								setRowSelectionRef.current?.({});
 								void loadTable();
 							}}
-							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 shadow-2xs transition-colors hover:bg-gray-50 shrink-0 ${
+							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 ${
 								isCompact ? 'size-8 px-0' : 'px-2.5'
 							}`}
 						>
-							<RotateCw className="size-3.5 text-gray-600" />
+							<RotateCw className="size-3.5 text-slate-500 dark:text-slate-400" />
 							{!isCompact && <span>Refresh</span>}
 						</button>
 					</Tooltip>
@@ -172,11 +172,11 @@ export function TableToolbar<TData>({
 						<button
 							type="button"
 							onClick={() => fileInputRef.current?.click()}
-							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 shadow-2xs transition-colors hover:bg-gray-50 shrink-0 ${
+							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 ${
 								isCompact ? 'size-8 px-0' : 'px-2.5'
 							}`}
 						>
-							<Upload className="size-3.5 text-gray-600" />
+							<Upload className="size-3.5 text-slate-500 dark:text-slate-400" />
 							{!isCompact && <span>Import</span>}
 						</button>
 					</Tooltip>
@@ -193,11 +193,11 @@ export function TableToolbar<TData>({
 						<button
 							type="button"
 							onClick={() => void exportRecords()}
-							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white text-xs font-medium text-gray-700 shadow-2xs transition-colors hover:bg-gray-50 shrink-0 ${
+							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 ${
 								isCompact ? 'size-8 px-0' : 'px-2.5'
 							}`}
 						>
-							<Download className="size-3.5 text-gray-600" />
+							<Download className="size-3.5 text-slate-500 dark:text-slate-400" />
 							{!isCompact && <span>Export</span>}
 						</button>
 					</Tooltip>
@@ -222,7 +222,7 @@ export function TableToolbar<TData>({
 							rows={10}
 							value={newRecordJson}
 							onChange={(e) => setNewRecordJson((e.target as HTMLTextAreaElement).value)}
-							className="w-full rounded-lg border border-gray-200 bg-gray-50/70 p-3 font-mono text-xs leading-relaxed text-gray-800 outline-none focus:border-blue-500 focus:bg-white"
+							className="w-full rounded-lg border border-slate-200 bg-slate-50/70 p-3 font-mono text-xs leading-relaxed text-slate-800 outline-none focus:border-blue-500 focus:bg-white dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200 dark:focus:border-sky-500"
 							placeholder='{ "key": "value", "nested": { "a": 1 } }'
 						/>
 						{createError && <p className="mt-1 text-xs text-red-500">{createError}</p>}
@@ -237,7 +237,7 @@ export function TableToolbar<TData>({
 							Cancel
 						</Button>
 						<Button
-							className="cursor-pointer bg-blue-600 text-white hover:bg-blue-700"
+							className="cursor-pointer bg-blue-600 text-white hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
 							onClick={() => void handleAddRecord()}
 						>
 							Add Record

@@ -21,7 +21,7 @@ const selectCheckboxColumn = {
 				disabled={table.getRowModel().rows.length === 0}
 				onCheckedChange={(value: boolean) => table.toggleAllPageRowsSelected(!!value)}
 				aria-label="Select all"
-				className="border-gray-300 data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 disabled:opacity-40"
+				className="border-slate-300 data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 disabled:opacity-40 dark:border-slate-600 dark:data-[state=checked]:border-sky-500 dark:data-[state=checked]:bg-sky-500"
 			/>
 		</div>
 	),
@@ -36,7 +36,7 @@ const selectCheckboxColumn = {
 				checked={row.getIsSelected()}
 				onCheckedChange={(value: boolean) => row.toggleSelected(!!value)}
 				aria-label="Select row"
-				className="border-gray-300 data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600"
+				className="border-slate-300 data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 dark:border-slate-600 dark:data-[state=checked]:border-sky-500 dark:data-[state=checked]:bg-sky-500"
 			/>
 		</div>
 	),
@@ -57,7 +57,7 @@ function renderStringOrPrimitive(value: unknown) {
 				const jsonStr = safeJsonStringify(parsed);
 				return (
 					<span
-						className="inline-block max-w-full truncate rounded bg-gray-100/90 px-1.5 py-0.5 font-mono text-[11px] text-gray-700"
+						className="inline-block max-w-full truncate rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-700 dark:bg-slate-800/90 dark:text-sky-300"
 						title={jsonStr}
 					>
 						{jsonStr}
@@ -70,25 +70,25 @@ function renderStringOrPrimitive(value: unknown) {
 	}
 
 	const displayStr = typeof value === 'string' ? value : String(value as number | boolean | bigint);
-	return <span className="truncate text-xs text-gray-800">{displayStr}</span>;
+	return <span className="truncate text-xs text-slate-800 dark:text-slate-200">{displayStr}</span>;
 }
 
 function renderCellContent(value: unknown) {
 	if (value === null) {
 		return (
-			<span className="font-mono text-xs font-medium text-indigo-600 select-none">
+			<span className="font-mono text-xs font-medium text-indigo-600 select-none dark:text-indigo-400">
 				null
 			</span>
 		);
 	}
 
 	if (value === undefined || value === '') {
-		return <span className="text-gray-400 select-none">—</span>;
+		return <span className="text-slate-400 select-none dark:text-slate-600">—</span>;
 	}
 
 	if (value instanceof Date) {
 		return (
-			<span className="truncate font-mono text-xs text-gray-800" title={value.toISOString()}>
+			<span className="truncate font-mono text-xs text-slate-800 dark:text-slate-200" title={value.toISOString()}>
 				{value.toISOString()}
 			</span>
 		);
@@ -98,7 +98,7 @@ function renderCellContent(value: unknown) {
 		const jsonStr = safeJsonStringify(value);
 		return (
 			<span
-				className="inline-block max-w-full truncate rounded bg-gray-100/90 px-1.5 py-0.5 font-mono text-[11px] text-gray-700"
+				className="inline-block max-w-full truncate rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-700 dark:bg-slate-800/90 dark:text-sky-300"
 				title={jsonStr}
 			>
 				{jsonStr}
@@ -109,7 +109,9 @@ function renderCellContent(value: unknown) {
 	if (typeof value === 'boolean') {
 		return (
 			<span
-				className={`font-mono text-xs font-medium ${value ? 'text-emerald-600' : 'text-rose-600'}`}
+				className={`font-mono text-xs font-medium ${
+					value ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
+				}`}
 			>
 				{String(value)}
 			</span>
@@ -156,15 +158,15 @@ export function Panel2() {
 
 	if (!selectedDatabase || !selectedTable) {
 		return (
-			<div className="flex h-full flex-col min-w-0 bg-white">
-				<div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center select-none">
-					<div className="flex size-14 items-center justify-center rounded-2xl border border-gray-200/90 bg-white text-gray-400 shadow-2xs">
-						<Database className="size-7 text-gray-400" strokeWidth={1.5} />
+			<div className="flex h-full flex-col min-w-0 bg-slate-50/70 dark:bg-[#090d16]">
+				<div className="flex flex-1 flex-col items-center justify-center gap-3.5 p-6 text-center select-none">
+					<div className="flex size-16 items-center justify-center rounded-2xl border border-slate-200/80 bg-white text-blue-600 shadow-sm dark:border-slate-800 dark:bg-[#0f1623] dark:text-sky-400">
+						<Database className="size-7" strokeWidth={1.5} />
 					</div>
 					<div>
-						<h3 className="text-sm font-semibold text-gray-800">No table selected</h3>
-						<p className="mt-1 max-w-xs text-xs text-gray-400">
-							Select a database and table from the sidebar to inspect records and schemas.
+						<h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">No table selected</h3>
+						<p className="mt-1 max-w-xs text-xs text-slate-500 dark:text-slate-400">
+							Select a database and object store from the sidebar to inspect records, edit JSON, and manage storage.
 						</p>
 					</div>
 				</div>
@@ -174,7 +176,7 @@ export function Panel2() {
 	}
 
 	return (
-		<div className="flex h-full flex-col min-w-0 bg-white">
+		<div className="flex h-full flex-col min-w-0 bg-slate-50/70 dark:bg-[#090d16]">
 			<div className="flex-1 min-h-0 overflow-hidden">
 				<DataTable columns={computedColumns} data={rows} totalRows={totalRows} />
 			</div>

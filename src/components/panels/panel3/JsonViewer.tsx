@@ -1,4 +1,5 @@
 import ReactJsonViewer, { InteractionProps } from 'react-json-view';
+import { state } from '@/state/state';
 
 export function JsonViewer({
 	title,
@@ -11,10 +12,12 @@ export function JsonViewer({
 	onEdit: (props: InteractionProps) => void;
 	onAdd?: (props: InteractionProps) => void;
 }>) {
+	const isDark = state.desktop.theme.value === 'dark';
+
 	return (
 		<ReactJsonViewer
-			theme="rjv-default"
-			style={{ fontFamily: 'monospace' }}
+			theme={isDark ? 'tomorrow' : 'rjv-default'}
+			style={{ fontFamily: 'monospace', backgroundColor: 'transparent' }}
 			name={title}
 			displayObjectSize
 			collapsed={1}

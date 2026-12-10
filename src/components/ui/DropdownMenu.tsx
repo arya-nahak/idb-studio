@@ -49,7 +49,7 @@ function DropdownMenuContent({
 				sideOffset={sideOffset}
 				align={align}
 				className={cn(
-					'bg-popover text-popover-foreground z-50 max-h-[320px] min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-md border border-gray-200 bg-white p-1 text-gray-800 shadow-md',
+					'bg-popover text-popover-foreground z-50 max-h-[320px] min-w-[8rem] overflow-x-hidden overflow-y-auto rounded-xl border border-slate-200 bg-white p-1 text-slate-800 shadow-lg dark:border-slate-800 dark:bg-[#111927] dark:text-slate-100',
 					'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
 					className as string
 				)}
@@ -159,7 +159,7 @@ function DropdownMenuLabel({
 		<DropdownMenuPrimitive.Label
 			data-slot="dropdown-menu-label"
 			data-inset={inset}
-			className={cn('px-2 py-1.5 text-xs font-semibold text-gray-800 data-[inset]:pl-8', className as string)}
+			className={cn('px-2 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-200 data-[inset]:pl-8', className as string)}
 			{...props}
 		/>
 	);
@@ -172,7 +172,7 @@ function DropdownMenuSeparator({
 	return (
 		<DropdownMenuPrimitive.Separator
 			data-slot="dropdown-menu-separator"
-			className={cn('bg-gray-100 -mx-1 my-1 h-px', className as string)}
+			className={cn('bg-slate-100 dark:bg-slate-800 -mx-1 my-1 h-px', className as string)}
 			{...props}
 		/>
 	);

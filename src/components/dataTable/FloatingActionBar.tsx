@@ -27,45 +27,45 @@ export function FloatingActionBar({ selectedCount }: Readonly<{ selectedCount: n
 	return (
 		<>
 			<div className="absolute bottom-13 left-1/2 z-20 -translate-x-1/2 select-none animate-in fade-in slide-in-from-bottom-2 duration-150">
-				<div className="flex items-center gap-1 rounded-xl border border-gray-200/90 bg-white/95 px-2.5 py-1.5 shadow-lg backdrop-blur">
+				<div className="flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white/95 px-2.5 py-1.5 shadow-xl backdrop-blur-md dark:border-slate-700/80 dark:bg-slate-900/95">
 					{/* Delete Button */}
 					<button
 						type="button"
 						onClick={() => setIsDeleteDialogOpen(true)}
-						className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-red-500 transition-colors hover:bg-red-50"
+						className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-red-500 transition-colors hover:bg-red-500/10 dark:text-red-400"
 					>
-						<Trash2 className="size-3.5 text-red-500" strokeWidth={1.8} />
+						<Trash2 className="size-3.5 text-red-500 dark:text-red-400" strokeWidth={1.8} />
 						<span>Delete</span>
 					</button>
 
-					<div className="mx-1 h-3.5 w-[1px] bg-gray-200" />
+					<div className="mx-1 h-3.5 w-[1px] bg-slate-200 dark:bg-slate-700" />
 
 					{/* Export Button */}
 					<button
 						type="button"
 						onClick={() => void exportSelectedRows()}
-						className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-100"
+						className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
 					>
-						<Download className="size-3.5 text-gray-600" strokeWidth={1.8} />
+						<Download className="size-3.5 text-slate-600 dark:text-slate-400" strokeWidth={1.8} />
 						<span>Export</span>
 					</button>
 
-					<div className="mx-1 h-3.5 w-[1px] bg-gray-200" />
+					<div className="mx-1 h-3.5 w-[1px] bg-slate-200 dark:bg-slate-700" />
 
 					{/* Copy Button */}
 					<button
 						type="button"
 						onClick={() => void handleCopy()}
-						className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-gray-700 transition-colors hover:bg-gray-100"
+						className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
 					>
 						{copied ? (
 							<>
-								<Check className="size-3.5 text-emerald-600" strokeWidth={2} />
-								<span className="text-emerald-600">Copied</span>
+								<Check className="size-3.5 text-emerald-500" strokeWidth={2} />
+								<span className="text-emerald-500">Copied</span>
 							</>
 						) : (
 							<>
-								<Copy className="size-3.5 text-gray-600" strokeWidth={1.8} />
+								<Copy className="size-3.5 text-slate-600 dark:text-slate-400" strokeWidth={1.8} />
 								<span>Copy</span>
 							</>
 						)}

@@ -113,7 +113,7 @@ export function Tooltip({
 			? createPortal(
 					<div
 						className={cn(
-							'pointer-events-none fixed scale-100 rounded-md bg-gray-900 px-2.5 py-1 text-[11px] font-medium text-white opacity-100 shadow-md transition-opacity duration-150 select-none'
+							'pointer-events-none fixed scale-100 rounded-lg border border-slate-700/60 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-50 opacity-100 shadow-lg transition-opacity duration-150 select-none dark:border-slate-700 dark:bg-slate-800'
 						)}
 						style={{
 							top: position.top,
