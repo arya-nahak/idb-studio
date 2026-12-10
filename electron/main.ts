@@ -265,6 +265,13 @@ app.whenReady().then(async () => {
 		clipboard.writeText(text);
 	});
 
+	ipcMain.handle('desktop:open-companion-folder', async () => {
+		const errMsg = await shell.openPath(companionExtensionPath);
+		if (errMsg) {
+			throw new Error(errMsg);
+		}
+	});
+
 	ipcMain.handle('cdp:list-targets', async (_event, port: number) => {
 		return listCdpTargets(port);
 	});

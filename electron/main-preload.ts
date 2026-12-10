@@ -8,6 +8,8 @@ contextBridge.exposeInMainWorld('desktopApi', {
 	guestPreloadUrl,
 	companionPath,
 	copyText: (text: string) => ipcRenderer.invoke('desktop:copy-text', text) as Promise<void>,
+	openCompanionFolder: () =>
+		ipcRenderer.invoke('desktop:open-companion-folder') as Promise<void>,
 	saveJsonFile: (defaultName: string, content: string) =>
 		ipcRenderer.invoke('desktop:save-json-file', { defaultName, content }) as Promise<{
 			canceled: boolean;

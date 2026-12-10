@@ -30,6 +30,7 @@ export interface DesktopApi {
 	guestPreloadUrl: string;
 	companionPath: string;
 	copyText: (text: string) => Promise<void>;
+	openCompanionFolder: () => Promise<void>;
 	saveJsonFile: (
 		defaultName: string,
 		content: string

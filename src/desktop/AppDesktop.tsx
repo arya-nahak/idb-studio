@@ -27,6 +27,7 @@ import {
 	Columns2,
 	Copy,
 	Database,
+	FolderOpen,
 	Globe,
 	HelpCircle,
 	Home,
@@ -798,6 +799,14 @@ export function AppDesktop() {
 											<Copy className="size-3" />
 										)}
 										<span>{copiedText === 'extPath' ? 'Copied' : 'Copy'}</span>
+									</button>
+									<button
+										type="button"
+										onClick={() => void window.desktopApi?.openCompanionFolder()}
+										className="flex shrink-0 cursor-pointer items-center gap-1 rounded border border-blue-200 bg-blue-50 px-2 py-1 text-xs font-sans font-medium text-blue-700 hover:bg-blue-100"
+									>
+										<FolderOpen className="size-3" />
+										<span>Open Folder</span>
 									</button>
 								</div>
 							</li>

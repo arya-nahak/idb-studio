@@ -58,3 +58,35 @@ jobs:
             release/*.dmg
             release/*.zip
           if-no-files-found: error
+
+  extensions:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build companion & standalone browser extensions
+        run: |
+          npm run desktop:build
+          npm run zip
+          mkdir -p release
+          cd chrome-companion && zip -r ../release/idb-studio-chrome-companion.zip . -x "*.ts"
+
+      - name: Upload browser extension ZIPs
+        uses: actions/upload-artifact@v4
+        with:
+          name: idb-studio-browser-extensions
+          path: |
+            release/idb-studio-chrome-companion.zip
+            dist/*.zip
+          if-no-files-found: error
