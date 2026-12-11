@@ -6,6 +6,7 @@ import { AppDesktop } from './AppDesktop';
 
 const applyThemeClass = (theme: 'dark' | 'light') => {
 	document.documentElement.classList.toggle('dark', theme === 'dark');
+	window.desktopApi?.setTheme?.(theme);
 };
 
 applyThemeClass(state.desktop.theme.peek());

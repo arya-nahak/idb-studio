@@ -25,8 +25,8 @@ export default defineConfig({
 		},
 	}),
 	manifest: {
-		homepage_url: 'https://github.com/haroonwaves/idb-crud',
-		author: { email: 'haroonusman00@gmail.com' },
+		name: 'IDB Studio',
+		homepage_url: 'https://github.com/arya-nahak/idb-studio',
 		action: {},
 	},
 	alias: {

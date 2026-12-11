@@ -1,4 +1,14 @@
-import { app, BrowserWindow, clipboard, dialog, ipcMain, protocol, session, shell } from 'electron';
+import {
+	app,
+	BrowserWindow,
+	clipboard,
+	dialog,
+	ipcMain,
+	nativeTheme,
+	protocol,
+	session,
+	shell,
+} from 'electron';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -43,27 +53,42 @@ const DEMO_HTML = `<!doctype html>
   <meta charset="UTF-8" />
   <title>IDB Desktop View — Demo Playground</title>
   <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 24px; background: #f8fafc; color: #0f172a; }
-    .card { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
-    h1 { margin: 0 0 6px; font-size: 20px; }
-    p { margin: 0 0 16px; color: #475569; font-size: 14px; line-height: 1.5; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-    button { cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #0f172a; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; }
-    button.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
-    button:hover { opacity: 0.92; }
-    .status { font-family: ui-monospace, monospace; font-size: 12px; background: #f1f5f9; border-radius: 8px; padding: 12px; white-space: pre-wrap; color: #334155; }
+    :root {
+      color-scheme: light dark;
+      --bg: oklch(1 0 0); --fg: oklch(0.22 0.004 260); --muted: oklch(0.5 0.006 260);
+      --border: oklch(0.86 0.003 260); --subtle: oklch(0.96 0.001 260); --hover: oklch(0.935 0.002 260);
+      --primary: oklch(0.52 0.1 182); --on-primary: oklch(0.99 0 0);
+      font: 13px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: oklch(0.205 0.002 260); --fg: oklch(0.93 0.002 260); --muted: oklch(0.69 0.004 260);
+        --border: oklch(0.34 0.004 260); --subtle: oklch(0.225 0.002 260); --hover: oklch(0.27 0.003 260);
+        --primary: oklch(0.75 0.12 178); --on-primary: oklch(0.19 0.03 180);
+      }
+    }
+    body { margin: 0; padding: 28px 32px; background: var(--bg); color: var(--fg); }
+    .card { max-width: 640px; }
+    h1 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+    p { margin: 0 0 18px; color: var(--muted); max-width: 60ch; }
+    code { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 12px; color: var(--fg); }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    button { cursor: pointer; font: inherit; font-size: 12px; font-weight: 500; height: 28px; padding: 0 10px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg); color: var(--fg); }
+    button:hover { background: var(--hover); }
+    button.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+    button.primary:hover { filter: brightness(0.95); }
+    .status { font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace; font-size: 12px; line-height: 1.6; background: var(--subtle); border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px; white-space: pre-wrap; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>IDB Desktop View — Demo Playground</h1>
-    <p>This built-in page runs on <code>idb-demo://playground</code> with real IndexedDB, LocalStorage, and SessionStorage. Click <strong>Seed Sample Data</strong> (or it auto-seeds on first load) and inspect/edit records in the right panel.</p>
+    <h1>Demo playground</h1>
+    <p>A local page at <code>idb-demo://playground</code> with real IndexedDB, LocalStorage and SessionStorage data. It seeds itself on first load. Open <code>AppCacheDB</code> in the inspector to browse it, or type any URL above.</p>
     <div class="actions">
-      <button class="primary" id="btn-seed">Seed Sample Data</button>
-      <button id="btn-add-user">Add Random User</button>
-      <button id="btn-clear">Clear All Storage</button>
-      <button id="btn-status">Refresh Counts</button>
+      <button class="primary" id="btn-seed">Reset sample data</button>
+      <button id="btn-add-user">Add a user</button>
+      <button id="btn-clear">Clear everything</button>
+      <button id="btn-status">Recount</button>
     </div>
     <div class="status" id="status">Initializing...</div>
   </div>
@@ -259,6 +284,11 @@ app.whenReady().then(async () => {
 
 	ipcMain.on('desktop:get-companion-path', (event) => {
 		event.returnValue = companionExtensionPath;
+	});
+
+	// Keep native UI (title bar, form controls) and the guest page's prefers-color-scheme in step with the app theme
+	ipcMain.on('desktop:set-theme', (_event, theme: unknown) => {
+		nativeTheme.themeSource = theme === 'light' ? 'light' : 'dark';
 	});
 
 	ipcMain.handle('desktop:copy-text', (_event, text: string) => {

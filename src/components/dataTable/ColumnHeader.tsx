@@ -9,12 +9,12 @@ interface ColumnHeaderProps<TData, TValue> extends React.HTMLAttributes<HTMLDivE
 
 function renderSortIcon(sortDirection: false | 'asc' | 'desc') {
 	if (sortDirection === 'desc') {
-		return <ArrowDown className="size-3.5 text-blue-600 dark:text-sky-400" />;
+		return <ArrowDown className="text-primary size-3" />;
 	}
 	if (sortDirection === 'asc') {
-		return <ArrowUp className="size-3.5 text-blue-600 dark:text-sky-400" />;
+		return <ArrowUp className="text-primary size-3" />;
 	}
-	return <ChevronsUpDown className="size-3.5" />;
+	return <ChevronsUpDown className="size-3 opacity-0 transition-opacity group-hover:opacity-100" />;
 }
 
 export function ColumnHeader<TData, TValue>({
@@ -24,7 +24,7 @@ export function ColumnHeader<TData, TValue>({
 }: Readonly<ColumnHeaderProps<TData, TValue>>) {
 	if (!column.getCanSort()) {
 		return (
-			<div className={cn('text-xs font-semibold text-slate-700 dark:text-slate-300', className)}>
+			<div className={cn('text-muted-foreground truncate text-xs font-medium', className)}>
 				{title}
 			</div>
 		);
@@ -36,15 +36,13 @@ export function ColumnHeader<TData, TValue>({
 		<button
 			type="button"
 			className={cn(
-				'group flex w-full cursor-pointer items-center justify-between gap-1.5 text-xs font-semibold text-slate-700 transition-colors select-none hover:text-slate-950 dark:text-slate-300 dark:hover:text-white',
+				'group text-muted-foreground hover:text-foreground flex w-full cursor-pointer items-center justify-between gap-1.5 text-xs font-medium select-none',
 				className
 			)}
 			onClick={() => column.toggleSorting(sortDirection === 'asc')}
 		>
 			<span className="truncate">{title}</span>
-			<span className="shrink-0 text-slate-400 group-hover:text-slate-700 dark:text-slate-500 dark:group-hover:text-slate-200">
-				{renderSortIcon(sortDirection)}
-			</span>
+			<span className="text-faint shrink-0">{renderSortIcon(sortDirection)}</span>
 		</button>
 	);
 }

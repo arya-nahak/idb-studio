@@ -147,7 +147,7 @@ async function exportRecords() {
 function importRecords(jsonData: any[]) {
 	for (const row of jsonData) {
 		if (typeof row !== 'object')
-			throw new Error('row must be an object, use the idb-crud exported json file');
+			throw new Error('row must be an object, use a JSON file exported from IDB Studio');
 		if (!checkForKeyValue(row as object))
 			throw new Error(`key and value are required for ${getStorage().name}`);
 

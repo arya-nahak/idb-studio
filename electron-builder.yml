@@ -1,6 +1,6 @@
-appId: com.idbcrud.desktopview
+appId: com.idbstudio.desktopview
 productName: IDB Desktop View
-copyright: Copyright © 2026 IDB CRUD Contributors
+copyright: Copyright © 2026 IDB Studio Contributors
 publish: null
 directories:
   output: release

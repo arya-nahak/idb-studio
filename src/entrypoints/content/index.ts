@@ -9,7 +9,7 @@ export default defineContentScript({
 	cssInjectionMode: 'ui',
 	async main(ctx) {
 		const ui = await createShadowRootUi(ctx, {
-			name: 'idb-crud',
+			name: 'idb-studio',
 			position: 'inline',
 			anchor: 'body',
 			append: 'last',
@@ -25,25 +25,18 @@ export default defineContentScript({
 					}
 				}, 2000);
 
-				const fontLink = document.createElement('link');
-				fontLink.href =
-					'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap';
-				fontLink.rel = 'stylesheet';
-				document.head.append(fontLink);
-
 				const wrapper = document.createElement('div');
-				wrapper.id = 'idb-crud-content-root';
+				wrapper.id = 'idb-studio-content-root';
 				container.append(wrapper);
 
 				render(h(App, null), wrapper);
-				return { fontLink, wrapper, intervalId };
+				return { wrapper, intervalId };
 			},
 			onRemove: (mounted) => {
 				if (!mounted) return;
 				clearInterval(mounted.intervalId);
 				render(null, mounted.wrapper);
 				mounted.wrapper.remove();
-				mounted.fontLink?.remove();
 			},
 		});
 

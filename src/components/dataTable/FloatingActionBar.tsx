@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { Trash2, Download, Copy, Check } from 'lucide-react';
+import { Trash2, Download, Copy, Check, X } from 'lucide-react';
 import { deleteSelectedRows, exportSelectedRows, copySelectedRows } from '@/databases/actions';
 import { setRowSelectionRef } from '@/components/dataTable/DataTable';
 import {
@@ -26,69 +26,57 @@ export function FloatingActionBar({ selectedCount }: Readonly<{ selectedCount: n
 
 	return (
 		<>
-			<div className="absolute bottom-13 left-1/2 z-20 -translate-x-1/2 select-none animate-in fade-in slide-in-from-bottom-2 duration-150">
-				<div className="flex items-center gap-1 rounded-xl border border-slate-200/90 bg-white/95 px-2.5 py-1.5 shadow-xl backdrop-blur-md dark:border-slate-700/80 dark:bg-slate-900/95">
-					{/* Delete Button */}
-					<button
-						type="button"
-						onClick={() => setIsDeleteDialogOpen(true)}
-						className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-red-500 transition-colors hover:bg-red-500/10 dark:text-red-400"
-					>
-						<Trash2 className="size-3.5 text-red-500 dark:text-red-400" strokeWidth={1.8} />
-						<span>Delete</span>
-					</button>
+			<div className="bg-selected flex h-9 shrink-0 items-center gap-1 border-t pr-1.5 pl-3 text-xs select-none">
+				<span className="text-foreground mr-auto font-medium">{selectedCount} selected</span>
 
-					<div className="mx-1 h-3.5 w-[1px] bg-slate-200 dark:bg-slate-700" />
+				<Button
+					variant="ghost"
+					size="xs"
+					onClick={() => void handleCopy()}
+					className={copied ? 'text-success hover:text-success' : undefined}
+				>
+					{copied ? <Check /> : <Copy />}
+					<span>{copied ? 'Copied' : 'Copy'}</span>
+				</Button>
 
-					{/* Export Button */}
-					<button
-						type="button"
-						onClick={() => void exportSelectedRows()}
-						className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-					>
-						<Download className="size-3.5 text-slate-600 dark:text-slate-400" strokeWidth={1.8} />
-						<span>Export</span>
-					</button>
+				<Button variant="ghost" size="xs" onClick={() => void exportSelectedRows()}>
+					<Download />
+					<span>Export</span>
+				</Button>
 
-					<div className="mx-1 h-3.5 w-[1px] bg-slate-200 dark:bg-slate-700" />
+				<Button
+					variant="ghost"
+					size="xs"
+					onClick={() => setIsDeleteDialogOpen(true)}
+					className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+				>
+					<Trash2 />
+					<span>Delete</span>
+				</Button>
 
-					{/* Copy Button */}
-					<button
-						type="button"
-						onClick={() => void handleCopy()}
-						className="flex cursor-pointer items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
-					>
-						{copied ? (
-							<>
-								<Check className="size-3.5 text-emerald-500" strokeWidth={2} />
-								<span className="text-emerald-500">Copied</span>
-							</>
-						) : (
-							<>
-								<Copy className="size-3.5 text-slate-600 dark:text-slate-400" strokeWidth={1.8} />
-								<span>Copy</span>
-							</>
-						)}
-					</button>
-				</div>
+				<Button
+					variant="ghost"
+					size="icon-xs"
+					aria-label="Clear selection"
+					onClick={() => setRowSelectionRef.current?.({})}
+				>
+					<X />
+				</Button>
 			</div>
 
 			{/* Delete Confirmation Dialog */}
 			<Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
 				<DialogContent>
 					<DialogHeader>
-						<DialogTitle>Are you sure?</DialogTitle>
+						<DialogTitle>
+							Delete {selectedCount} {selectedCount === 1 ? 'record' : 'records'}?
+						</DialogTitle>
 						<DialogDescription>
-							This action will permanently delete {selectedCount}{' '}
-							{selectedCount === 1 ? 'record' : 'records'} from the table.
+							This can&apos;t be undone. Export them first if you might need them again.
 						</DialogDescription>
 					</DialogHeader>
 					<DialogFooter>
-						<Button
-							className="cursor-pointer"
-							variant="outline"
-							onClick={() => setIsDeleteDialogOpen(false)}
-						>
+						<Button variant="outline" size="sm" onClick={() => setIsDeleteDialogOpen(false)}>
 							Cancel
 						</Button>
 						<Button
@@ -98,7 +86,7 @@ export function FloatingActionBar({ selectedCount }: Readonly<{ selectedCount: n
 									setRowSelectionRef.current?.({});
 								});
 							}}
-							className="cursor-pointer bg-red-600 hover:bg-red-700"
+							size="sm"
 							variant="destructive"
 						>
 							Delete

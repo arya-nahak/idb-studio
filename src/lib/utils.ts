@@ -9,7 +9,7 @@ export function setShadowRoot(root: ShadowRoot) {
 
 export function getShadowRoot(): ShadowRoot | null {
 	if (shadowRootInstance) return shadowRootInstance;
-	return document.getElementsByTagName('idb-crud')[0]?.shadowRoot || null;
+	return document.getElementsByTagName('idb-studio')[0]?.shadowRoot || null;
 }
 
 export function cn(...inputs: ClassValue[]) {

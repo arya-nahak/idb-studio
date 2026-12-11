@@ -1,12 +1,5 @@
 import { state } from '@/state/state';
-import {
-	ListFilter,
-	Plus,
-	RotateCw,
-	Download,
-	Upload,
-	Search,
-} from 'lucide-react';
+import { ListFilter, Plus, RotateCw, Download, Upload, Search } from 'lucide-react';
 import { ColumnToggle } from '@/components/dataTable/ColumnToggle';
 import { Table as TanstackTable } from '@tanstack/react-table';
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -22,6 +15,8 @@ import {
 } from '@/components/ui/Dialog';
 import { Button } from '@/components/ui/Button';
 import { Tooltip } from '@/components/ui/Tooltip';
+import { inputClassName } from '@/components/ui/Input';
+import { cn } from '@/lib/utils';
 
 interface TableToolbarProps<TData> {
 	table: TanstackTable<TData>;
@@ -97,88 +92,68 @@ export function TableToolbar<TData>({
 	};
 
 	const hasActiveFilter = state.dataTable.query.filter.value.length > 0;
+	const actionSize = isCompact ? 'icon-sm' : 'sm';
 
 	return (
-		<div ref={toolbarRef} className="@container border-b border-slate-200/70 bg-white/70 backdrop-blur-sm select-none dark:border-slate-800/80 dark:bg-[#0d1320]/70">
-			{/* Main Toolbar Row: Search on Left, Action Buttons immediately next to it */}
-			<div className="flex h-13 shrink-0 items-center gap-2.5 px-4 min-w-0">
-				{/* Left section: Search records input */}
-				<div className="relative min-w-28 flex-1 max-w-52">
-					<Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-slate-400 dark:text-slate-500" />
+		<div ref={toolbarRef} className="bg-card border-b select-none">
+			<div className="flex h-10 min-w-0 shrink-0 items-center gap-1 px-2">
+				<div className="relative max-w-60 min-w-28 flex-1">
+					<Search className="text-faint pointer-events-none absolute top-1/2 left-2 size-3.5 -translate-y-1/2" />
 					<input
 						type="text"
 						value={state.dataTable.searchTerm.value}
 						onChange={(e) => {
 							state.dataTable.searchTerm.value = (e.target as HTMLInputElement).value;
 						}}
-						placeholder="Search records..."
-						className="h-8 w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-2.5 pl-8 text-xs text-slate-800 shadow-2xs placeholder:text-slate-400 outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:ring-sky-500/20"
+						placeholder="Search this page"
+						className={cn(inputClassName, 'bg-background h-7 pl-7')}
 					/>
 				</div>
 
-				{/* Right section: Responsive Action Buttons */}
-				<div className="flex shrink-0 items-center gap-2">
-					{/* Filter Button */}
-					<Tooltip content="Filter records" side="bottom">
-						<button
-							type="button"
+				<div className="bg-border mx-1 h-4 w-px" />
+
+				<div className="flex shrink-0 items-center gap-0.5">
+					<Tooltip content="Filter by column" side="bottom">
+						<Button
+							variant="ghost"
+							size={actionSize}
+							aria-pressed={hasActiveFilter || isFilterOpen}
 							onClick={() => onToggleFilter?.()}
-							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border text-xs font-medium shadow-2xs transition-colors shrink-0 ${
-								isCompact ? 'size-8 px-0' : 'px-2.5'
-							} ${
-								hasActiveFilter || isFilterOpen
-									? 'border-blue-500/50 bg-blue-500/10 text-blue-600 dark:border-sky-500/50 dark:bg-sky-500/15 dark:text-sky-300'
-									: 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
-							}`}
+							className={hasActiveFilter ? 'text-primary aria-pressed:text-primary' : undefined}
 						>
-							<ListFilter className="size-3.5" />
+							<ListFilter />
 							{!isCompact && <span>Filter</span>}
-						</button>
+						</Button>
 					</Tooltip>
 
-					{/* Add Button */}
-					<Tooltip content="Create new record" side="bottom">
-						<button
-							type="button"
-							onClick={() => setIsCreateOpen(true)}
-							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 ${
-								isCompact ? 'size-8 px-0' : 'px-2.5'
-							}`}
-						>
-							<Plus className="size-3.5 text-blue-600 dark:text-sky-400" />
+					<Tooltip content="New record" side="bottom">
+						<Button variant="ghost" size={actionSize} onClick={() => setIsCreateOpen(true)}>
+							<Plus />
 							{!isCompact && <span>Add</span>}
-						</button>
+						</Button>
 					</Tooltip>
 
-					{/* Refresh Button */}
-					<Tooltip content="Refresh table" side="bottom">
-						<button
-							type="button"
+					<Tooltip content="Reload records" side="bottom">
+						<Button
+							variant="ghost"
+							size={actionSize}
 							onClick={() => {
 								setRowSelectionRef.current?.({});
 								void loadTable();
 							}}
-							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 ${
-								isCompact ? 'size-8 px-0' : 'px-2.5'
-							}`}
 						>
-							<RotateCw className="size-3.5 text-slate-500 dark:text-slate-400" />
-							{!isCompact && <span>Refresh</span>}
-						</button>
+							<RotateCw />
+							{!isCompact && <span>Reload</span>}
+						</Button>
 					</Tooltip>
+				</div>
 
-					{/* Import Button */}
-					<Tooltip content="Import JSON file" side="bottom">
-						<button
-							type="button"
-							onClick={() => fileInputRef.current?.click()}
-							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 ${
-								isCompact ? 'size-8 px-0' : 'px-2.5'
-							}`}
-						>
-							<Upload className="size-3.5 text-slate-500 dark:text-slate-400" />
+				<div className="ml-auto flex shrink-0 items-center gap-0.5">
+					<Tooltip content="Import from JSON file" side="bottom">
+						<Button variant="ghost" size={actionSize} onClick={() => fileInputRef.current?.click()}>
+							<Upload />
 							{!isCompact && <span>Import</span>}
-						</button>
+						</Button>
 					</Tooltip>
 					<input
 						ref={fileInputRef}
@@ -188,59 +163,48 @@ export function TableToolbar<TData>({
 						onChange={(event) => void handleFileSelect(event)}
 					/>
 
-					{/* Export Button */}
-					<Tooltip content="Export JSON file" side="bottom">
-						<button
-							type="button"
-							onClick={() => void exportRecords()}
-							className={`flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 shrink-0 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 ${
-								isCompact ? 'size-8 px-0' : 'px-2.5'
-							}`}
-						>
-							<Download className="size-3.5 text-slate-500 dark:text-slate-400" />
+					<Tooltip content="Export to JSON file" side="bottom">
+						<Button variant="ghost" size={actionSize} onClick={() => void exportRecords()}>
+							<Download />
 							{!isCompact && <span>Export</span>}
-						</button>
+						</Button>
 					</Tooltip>
 
-					{/* Columns Toggle */}
 					<ColumnToggle table={table} isCompact={isCompact} />
 				</div>
 			</div>
 
-			{/* Create Record Dialog */}
 			<Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
 				<DialogContent className="max-w-md">
 					<DialogHeader>
-						<DialogTitle>Create New Record</DialogTitle>
+						<DialogTitle>New record</DialogTitle>
 						<DialogDescription>
-							Enter the record JSON to add to {selectedTable}. Nested objects and arrays are supported.
+							Adds a record to <span className="text-foreground font-mono">{selectedTable}</span>.
+							Must be a JSON object.
 						</DialogDescription>
 					</DialogHeader>
 
-					<div className="py-2">
+					<div>
 						<textarea
 							rows={10}
+							// Preact's JSX types use the DOM name `spellcheck`
+							// eslint-disable-next-line react/no-unknown-property
+							spellcheck={false}
 							value={newRecordJson}
 							onChange={(e) => setNewRecordJson((e.target as HTMLTextAreaElement).value)}
-							className="w-full rounded-lg border border-slate-200 bg-slate-50/70 p-3 font-mono text-xs leading-relaxed text-slate-800 outline-none focus:border-blue-500 focus:bg-white dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200 dark:focus:border-sky-500"
-							placeholder='{ "key": "value", "nested": { "a": 1 } }'
+							aria-invalid={Boolean(createError)}
+							className={cn(inputClassName, 'bg-background p-2.5 font-mono leading-relaxed')}
+							placeholder='{ "key": "value" }'
 						/>
-						{createError && <p className="mt-1 text-xs text-red-500">{createError}</p>}
+						{createError && <p className="text-destructive mt-1.5 text-xs">{createError}</p>}
 					</div>
 
 					<DialogFooter>
-						<Button
-							variant="outline"
-							className="cursor-pointer"
-							onClick={() => setIsCreateOpen(false)}
-						>
+						<Button variant="outline" size="sm" onClick={() => setIsCreateOpen(false)}>
 							Cancel
 						</Button>
-						<Button
-							className="cursor-pointer bg-blue-600 text-white hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-							onClick={() => void handleAddRecord()}
-						>
-							Add Record
+						<Button size="sm" onClick={() => void handleAddRecord()}>
+							Add record
 						</Button>
 					</DialogFooter>
 				</DialogContent>

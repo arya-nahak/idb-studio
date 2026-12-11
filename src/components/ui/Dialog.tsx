@@ -54,12 +54,7 @@ function Dialog({
 type ButtonClickEvent = Parameters<NonNullable<React.ComponentProps<'button'>['onClick']>>[0];
 type DialogTriggerProps = React.ComponentProps<'button'> & { asChild?: boolean };
 
-function DialogTrigger({
-	asChild,
-	children,
-	onClick,
-	...props
-}: Readonly<DialogTriggerProps>) {
+function DialogTrigger({ asChild, children, onClick, ...props }: Readonly<DialogTriggerProps>) {
 	const { setOpen } = useDialog();
 
 	const Comp = asChild ? Slot : 'button';
@@ -82,12 +77,7 @@ function DialogTrigger({
 
 type DialogCloseProps = React.ComponentProps<'button'> & { asChild?: boolean };
 
-function DialogClose({
-	asChild,
-	children,
-	onClick,
-	...props
-}: Readonly<DialogCloseProps>) {
+function DialogClose({ asChild, children, onClick, ...props }: Readonly<DialogCloseProps>) {
 	const { setOpen } = useDialog();
 
 	const Comp = asChild ? Slot : 'button';
@@ -111,8 +101,8 @@ function DialogClose({
 const getDialogContainer = () => {
 	const shadowRoot = getShadowRoot();
 	return (
-		shadowRoot?.querySelector('#idb-crud-app') ||
-		shadowRoot?.getElementById('idb-crud-content-root') ||
+		shadowRoot?.querySelector('#idb-studio-app') ||
+		shadowRoot?.getElementById('idb-studio-content-root') ||
 		shadowRoot?.host ||
 		document.body
 	);
@@ -128,7 +118,12 @@ function DialogPortal({ children }: Readonly<{ children: React.ReactNode }>) {
 	return createPortal(children, container);
 }
 
-function DialogOverlay({ className, style, onClick, ...props }: Readonly<React.ComponentProps<'div'>>) {
+function DialogOverlay({
+	className,
+	style,
+	onClick,
+	...props
+}: Readonly<React.ComponentProps<'div'>>) {
 	const { setOpen } = useDialog();
 
 	return (
@@ -137,7 +132,7 @@ function DialogOverlay({ className, style, onClick, ...props }: Readonly<React.C
 			tabIndex={-1}
 			data-slot="dialog-overlay"
 			className={cn(
-				'fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-150',
+				'fixed inset-0 bg-black/35 transition-opacity duration-150 dark:bg-black/55',
 				className
 			)}
 			style={{
@@ -200,7 +195,7 @@ function DialogContent({
 				role="dialog"
 				aria-modal="true"
 				className={cn(
-					'fixed inset-0 m-auto flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl outline-none! max-w-lg overflow-y-auto dark:border-slate-800 dark:bg-[#0f1623] dark:text-slate-100',
+					'border-border bg-popover text-foreground shadow-popover fixed inset-0 m-auto flex max-w-lg flex-col gap-4 overflow-y-auto rounded-lg border p-5 outline-none!',
 					className
 				)}
 				style={{
@@ -224,10 +219,10 @@ function DialogContent({
 				<button
 					type="button"
 					onClick={() => setOpen(false)}
-					className="absolute top-4 right-4 cursor-pointer rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-hidden disabled:pointer-events-none"
+					className="text-muted-foreground hover:bg-accent hover:text-foreground absolute top-3.5 right-3.5 flex size-6 cursor-pointer items-center justify-center rounded-md transition-colors disabled:pointer-events-none"
 					aria-label="Close"
 				>
-					<XIcon className="size-4 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100" />
+					<XIcon className="size-3.5" />
 					<span className="sr-only">Close</span>
 				</button>
 			</div>
@@ -239,7 +234,7 @@ function DialogHeader({ className, ...props }: Readonly<React.ComponentProps<'di
 	return (
 		<div
 			data-slot="dialog-header"
-			className={cn('flex flex-col gap-2 text-center sm:text-left', className)}
+			className={cn('flex flex-col gap-1.5 pr-8 text-left', className)}
 			{...props}
 		/>
 	);
@@ -259,20 +254,17 @@ function DialogTitle({ className, ...props }: Readonly<React.ComponentProps<'h2'
 	return (
 		<h2
 			data-slot="dialog-title"
-			className={cn('text-lg leading-none font-semibold text-slate-900 dark:text-slate-100', className)}
+			className={cn('text-foreground text-[15px] leading-tight font-semibold', className)}
 			{...props}
 		/>
 	);
 }
 
-function DialogDescription({
-	className,
-	...props
-}: Readonly<React.ComponentProps<'p'>>) {
+function DialogDescription({ className, ...props }: Readonly<React.ComponentProps<'p'>>) {
 	return (
 		<p
 			data-slot="dialog-description"
-			className={cn('text-sm text-slate-500 dark:text-slate-400', className)}
+			className={cn('text-muted-foreground text-[13px] leading-relaxed', className)}
 			{...props}
 		/>
 	);

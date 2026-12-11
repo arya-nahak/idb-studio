@@ -21,13 +21,14 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from '@/components/ui/DropdownMenu';
+import { Button } from '@/components/ui/Button';
+import { inputClassName } from '@/components/ui/Input';
+import { cn } from '@/lib/utils';
+import { treeIconClassName, treeItemClassName } from '@/components/panels/panel1/treeItem';
 
 type StorageCategory = 'indexedDb' | 'Local storage' | 'Session storage';
 
-function getStorageCategory(
-	dbType: string | undefined,
-	selectedDatabase: string
-): StorageCategory {
+function getStorageCategory(dbType: string | undefined, selectedDatabase: string): StorageCategory {
 	if (dbType !== 'storage') return 'indexedDb';
 	return selectedDatabase === 'Session storage' ? 'Session storage' : 'Local storage';
 }
@@ -55,8 +56,7 @@ export function Panel1() {
 	const [searchQuery, setSearchQuery] = useState('');
 
 	const selectedStorageCategory = getStorageCategory(selectedDbType, selectedDatabase);
-	const { label: currentStorageLabel, Icon: CurrentIcon } =
-		getStorageMeta(selectedStorageCategory);
+	const { label: currentStorageLabel, Icon: CurrentIcon } = getStorageMeta(selectedStorageCategory);
 
 	const loadDatabases = useCallback(async () => {
 		try {
@@ -120,16 +120,21 @@ export function Panel1() {
 	};
 
 	const searchPlaceholder =
-		selectedStorageCategory === 'indexedDb' ? 'Search databases...' : 'Search storage...';
+		selectedStorageCategory === 'indexedDb' ? 'Filter stores' : 'Filter keys';
 	const refreshTooltip =
-		selectedStorageCategory === 'indexedDb' ? 'Refresh databases' : 'Refresh storage';
+		selectedStorageCategory === 'indexedDb' ? 'Reload databases' : 'Reload storage';
+
+	const isStorageRowSelected =
+		selectedDbType === 'storage' &&
+		selectedDatabase === selectedStorageCategory &&
+		state.database.table.value === targetOrigin;
 
 	const renderIndexedDbTree = () => {
 		if (!isConnected) {
-			return <div className="py-4 text-center text-xs text-gray-400">Loading databases...</div>;
+			return <div className="text-faint px-2 py-1.5 text-xs">Loading…</div>;
 		}
 		if (dbNames.length === 0) {
-			return <div className="py-4 text-center text-xs text-gray-400">No databases found</div>;
+			return <div className="text-faint px-2 py-1.5 text-xs">No databases on this origin</div>;
 		}
 		return (
 			<>
@@ -145,82 +150,51 @@ export function Panel1() {
 		);
 	};
 
+	const categories: StorageCategory[] = ['indexedDb', 'Local storage', 'Session storage'];
+
 	return (
 		<div className="flex h-full flex-col select-none">
-			{/* Header: Storage Selector Dropdown */}
-			<div className="flex h-13 shrink-0 items-center px-3">
+			{/* Storage type switcher */}
+			<div className="flex h-10 shrink-0 items-center border-b px-2">
 				<DropdownMenu>
 					<DropdownMenuTrigger asChild>
 						<button
 							type="button"
-							className="group flex w-full cursor-pointer items-center justify-between rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-slate-200/60 dark:hover:bg-slate-800/70"
+							className="group hover:bg-accent flex h-7 w-full cursor-pointer items-center justify-between rounded-md px-2 text-left transition-colors"
 						>
-							<div className="flex min-w-0 items-center gap-2">
-								<CurrentIcon className="size-4 shrink-0 text-blue-600 dark:text-sky-400" strokeWidth={2} />
-								<span className="truncate text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-									{currentStorageLabel}
-								</span>
-							</div>
-							<ChevronDown className="size-4 shrink-0 text-slate-400 transition-transform duration-200 group-data-[state=open]:rotate-180 dark:text-slate-500" />
+							<span className="flex min-w-0 items-center gap-2">
+								<CurrentIcon className="text-muted-foreground size-3.5 shrink-0" strokeWidth={2} />
+								<span className="truncate text-[13px] font-semibold">{currentStorageLabel}</span>
+							</span>
+							<ChevronDown className="text-faint size-3.5 shrink-0 transition-transform group-data-[state=open]:rotate-180" />
 						</button>
 					</DropdownMenuTrigger>
 					<DropdownMenuContent className="w-52" align="start">
-						<DropdownMenuItem
-							onClick={() => handleSelectStorageCategory('indexedDb')}
-							className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-2 ${
-								selectedStorageCategory === 'indexedDb'
-									? 'bg-blue-500/10 font-medium text-blue-600 dark:bg-sky-500/15 dark:text-sky-300'
-									: 'text-slate-700 dark:text-slate-300'
-							}`}
-						>
-							<div className="flex items-center gap-2">
-								<DbIcon className="size-4 shrink-0" strokeWidth={1.75} />
-								<span>IndexedDB</span>
-							</div>
-							{selectedStorageCategory === 'indexedDb' && (
-								<CheckIcon className="size-3.5 text-blue-600 dark:text-sky-400" />
-							)}
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleSelectStorageCategory('Local storage')}
-							className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-2 ${
-								selectedStorageCategory === 'Local storage'
-									? 'bg-blue-500/10 font-medium text-blue-600 dark:bg-sky-500/15 dark:text-sky-300'
-									: 'text-slate-700 dark:text-slate-300'
-							}`}
-						>
-							<div className="flex items-center gap-2">
-								<HardDrive className="size-4 shrink-0" strokeWidth={1.75} />
-								<span>Local Storage</span>
-							</div>
-							{selectedStorageCategory === 'Local storage' && (
-								<CheckIcon className="size-3.5 text-blue-600 dark:text-sky-400" />
-							)}
-						</DropdownMenuItem>
-						<DropdownMenuItem
-							onClick={() => handleSelectStorageCategory('Session storage')}
-							className={`flex cursor-pointer items-center justify-between gap-2 px-2.5 py-2 ${
-								selectedStorageCategory === 'Session storage'
-									? 'bg-blue-500/10 font-medium text-blue-600 dark:bg-sky-500/15 dark:text-sky-300'
-									: 'text-slate-700 dark:text-slate-300'
-							}`}
-						>
-							<div className="flex items-center gap-2">
-								<Clock className="size-4 shrink-0" strokeWidth={1.75} />
-								<span>Session Storage</span>
-							</div>
-							{selectedStorageCategory === 'Session storage' && (
-								<CheckIcon className="size-3.5 text-blue-600 dark:text-sky-400" />
-							)}
-						</DropdownMenuItem>
+						{categories.map((category) => {
+							const { label, Icon } = getStorageMeta(category);
+							const isActive = selectedStorageCategory === category;
+							return (
+								<DropdownMenuItem
+									key={category}
+									onClick={() => handleSelectStorageCategory(category)}
+									className="flex items-center justify-between gap-2"
+								>
+									<span className="flex items-center gap-2">
+										<Icon className="text-muted-foreground size-3.5" strokeWidth={1.75} />
+										<span className={isActive ? 'font-medium' : undefined}>{label}</span>
+									</span>
+									{isActive && <CheckIcon className="text-primary size-3.5" />}
+								</DropdownMenuItem>
+							);
+						})}
 					</DropdownMenuContent>
 				</DropdownMenu>
 			</div>
 
-			{/* Search Row + Refresh Button */}
-			<div className="flex items-center gap-1.5 px-3 pb-2">
+			{/* Filter + reload */}
+			<div className="flex items-center gap-1 px-2 pt-2 pb-1">
 				<div className="relative flex flex-1 items-center">
-					<Search className="absolute left-2.5 size-3.5 text-slate-400 dark:text-slate-500" />
+					<Search className="text-faint pointer-events-none absolute left-2 size-3.5" />
 					<input
 						type="text"
 						value={searchQuery}
@@ -232,65 +206,42 @@ export function Panel1() {
 							}
 						}}
 						placeholder={searchPlaceholder}
-						className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-3 pl-8 text-xs text-slate-800 placeholder:text-slate-400 outline-none transition-colors focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:ring-sky-500/20"
+						className={cn(inputClassName, 'bg-background h-7 pl-7')}
 					/>
 				</div>
 				<Tooltip content={refreshTooltip}>
-					<button
-						type="button"
+					<Button
+						variant="ghost"
+						size="icon-sm"
+						aria-label={refreshTooltip}
 						onClick={() => void handleRefresh()}
-						className="flex size-7.5 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
 					>
-						<RotateCw className="size-3.5" />
-					</button>
+						<RotateCw />
+					</Button>
 				</Tooltip>
 			</div>
 
-			{/* Navigation Tree */}
-			<div className="flex-1 space-y-0.5 overflow-y-auto px-2 py-2 text-xs">
+			{/* Tree */}
+			<div className="flex-1 overflow-y-auto px-2 py-1">
 				{selectedStorageCategory === 'indexedDb' ? (
 					renderIndexedDbTree()
 				) : (
-					/* Local Storage or Session Storage view */
-					<div className="space-y-0.5">
-						<button
-							type="button"
-							onClick={() => {
-								batch(() => {
-									state.database.type.value = 'storage';
-									state.database.selected.value = selectedStorageCategory;
-									state.database.table.value = targetOrigin;
-								});
-								void loadTable();
-							}}
-							className={`group relative flex w-full cursor-pointer items-center justify-between overflow-hidden rounded-lg py-1.5 pr-3 pl-2.5 text-xs transition-colors ${
-								selectedDbType === 'storage' &&
-								selectedDatabase === selectedStorageCategory &&
-								state.database.table.value === targetOrigin
-									? 'bg-blue-500/10 font-medium text-blue-600 dark:bg-sky-500/15 dark:text-sky-300'
-									: 'text-slate-700 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-slate-100'
-							}`}
-						>
-							<div className="flex min-w-0 items-center gap-2">
-								<CurrentIcon
-									className={`size-3.5 shrink-0 ${
-										selectedDbType === 'storage' &&
-										selectedDatabase === selectedStorageCategory &&
-										state.database.table.value === targetOrigin
-											? 'text-blue-600 dark:text-sky-400'
-											: 'text-slate-500 dark:text-slate-400'
-									}`}
-									strokeWidth={1.75}
-								/>
-								<span className="truncate text-left">{targetOrigin}</span>
-							</div>
-							{selectedDbType === 'storage' &&
-								selectedDatabase === selectedStorageCategory &&
-								state.database.table.value === targetOrigin && (
-									<span className="absolute inset-y-1 right-0 w-[3px] rounded-l-full bg-blue-600 dark:bg-sky-400" />
-								)}
-						</button>
-					</div>
+					<button
+						type="button"
+						title={targetOrigin}
+						onClick={() => {
+							batch(() => {
+								state.database.type.value = 'storage';
+								state.database.selected.value = selectedStorageCategory;
+								state.database.table.value = targetOrigin;
+							});
+							void loadTable();
+						}}
+						className={treeItemClassName(isStorageRowSelected)}
+					>
+						<CurrentIcon className={treeIconClassName(isStorageRowSelected)} strokeWidth={1.75} />
+						<span className="truncate font-mono text-xs">{targetOrigin}</span>
+					</button>
 				)}
 			</div>
 		</div>

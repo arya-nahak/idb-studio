@@ -1,10 +1,11 @@
 import { state } from '@/state/state';
 import { useState, useEffect, useMemo } from 'preact/hooks';
-import { X, Copy, Check, Edit3 } from 'lucide-react';
+import { X, Copy, Check, Pencil } from 'lucide-react';
 import { setRowSelectionRef } from '@/components/dataTable/DataTable';
 import { JsonCodeBlock } from '@/components/panels/panel3/JsonCodeBlock';
 import { updateRecordDirect } from '@/databases/actions';
 import { Button } from '@/components/ui/Button';
+import { Tooltip } from '@/components/ui/Tooltip';
 import { parseValueForDisplay, safeJsonStringify } from '@/lib/utils';
 
 export { parseValueForDisplay };
@@ -60,102 +61,95 @@ export function Panel3() {
 
 	if (!selectedTable || selectedRows.length === 0 || !primaryRecord) {
 		return (
-			<div className="flex h-full flex-col items-center justify-center p-6 text-center select-none dark:bg-[#0f1623]">
-				<p className="text-xs text-slate-400 dark:text-slate-500">Select a record to view JSON details</p>
+			<div className="flex h-full flex-col select-none">
+				<div className="bg-muted text-muted-foreground flex h-8 shrink-0 items-center border-b px-3 text-xs font-medium">
+					Record
+				</div>
+				<div className="flex flex-1 items-center justify-center p-6 text-center">
+					<p className="text-faint text-xs">Select a row to see its JSON</p>
+				</div>
 			</div>
 		);
 	}
 
 	const rawJsonDisplay = safeJsonStringify(
-		displayRows.length === 1 ? [displayRows[0]] : displayRows,
+		displayRows.length === 1 ? displayRows[0] : displayRows,
 		2
 	);
+	const title = selectedRows.length === 1 ? 'Record' : `${selectedRows.length} records`;
 
 	return (
-		<div className="flex h-full flex-col overflow-hidden bg-white select-none dark:bg-[#0f1623]">
-			{/* Panel Header */}
-			<div className="flex h-11 shrink-0 items-center justify-between border-b border-slate-200/80 bg-slate-50/70 px-4 dark:border-slate-800 dark:bg-[#111927]">
-				<div className="flex items-center gap-2">
-					<h3 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">Selected Record</h3>
-					<span className="rounded-md bg-blue-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-blue-600 dark:bg-sky-500/15 dark:text-sky-400">
-						JSON
-					</span>
-				</div>
-				<button
-					type="button"
-					onClick={handleClose}
-					className="flex size-6 cursor-pointer items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-slate-200/60 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-					title="Close panel"
-				>
-					<X className="size-4" />
-				</button>
+		<div className="flex h-full flex-col overflow-hidden select-none">
+			<div className="bg-muted flex h-8 shrink-0 items-center justify-between gap-2 border-b pr-1 pl-3">
+				<span className="text-muted-foreground text-xs font-medium">
+					{isEditing ? 'Editing record' : title}
+				</span>
+				{!isEditing && (
+					<div className="flex items-center">
+						<Tooltip content={jsonCopied ? 'Copied' : 'Copy JSON'} side="bottom">
+							<Button
+								variant="ghost"
+								size="icon-xs"
+								aria-label="Copy JSON"
+								onClick={() => void handleCopyAllJson()}
+								className={jsonCopied ? 'text-success hover:text-success' : undefined}
+							>
+								{jsonCopied ? <Check /> : <Copy />}
+							</Button>
+						</Tooltip>
+						<Tooltip content="Edit record" side="bottom">
+							<Button
+								variant="ghost"
+								size="icon-xs"
+								aria-label="Edit record"
+								onClick={() => setIsEditing(true)}
+							>
+								<Pencil />
+							</Button>
+						</Tooltip>
+						<Tooltip content="Clear selection" side="bottom">
+							<Button
+								variant="ghost"
+								size="icon-xs"
+								aria-label="Clear selection"
+								onClick={handleClose}
+							>
+								<X />
+							</Button>
+						</Tooltip>
+					</div>
+				)}
 			</div>
 
-			{/* Raw JSON Section */}
-			<div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-3">
+			<div className="min-h-0 flex-1 overflow-auto">
 				<JsonCodeBlock
 					json={isEditing ? editedJson : rawJsonDisplay}
 					editable={isEditing}
 					onChange={setEditedJson}
 				/>
-
-				{editError && <p className="text-xs text-red-500">{editError}</p>}
-
-				<div className="flex items-center gap-2 pt-1">
-					{isEditing ? (
-						<>
-							<Button
-								size="sm"
-								variant="outline"
-								className="h-7 cursor-pointer text-xs"
-								onClick={() => {
-									setIsEditing(false);
-									setEditedJson(safeJsonStringify(parseValueForDisplay(primaryRecord), 2));
-									setEditError('');
-								}}
-							>
-								Cancel
-							</Button>
-							<Button
-								size="sm"
-								className="h-7 cursor-pointer bg-blue-600 text-xs text-white hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-								onClick={() => void handleSaveEdit()}
-							>
-								Save Record
-							</Button>
-						</>
-					) : (
-						<>
-							<button
-								type="button"
-								onClick={() => void handleCopyAllJson()}
-								className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-							>
-								{jsonCopied ? (
-									<>
-										<Check className="size-3.5 text-emerald-500" />
-										<span className="text-emerald-500">Copied</span>
-									</>
-								) : (
-									<>
-										<Copy className="size-3.5 text-slate-500 dark:text-slate-400" />
-										<span>Copy JSON</span>
-									</>
-								)}
-							</button>
-
-							<button
-								type="button"
-								onClick={() => setIsEditing(true)}
-								className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-							>
-								<Edit3 className="size-3.5 text-slate-500 dark:text-slate-400" />
-								<span>Edit</span>
-							</button>
-						</>
-					)}
-				</div>
 			</div>
+
+			{isEditing && (
+				<div className="shrink-0 border-t px-3 py-2">
+					{editError && <p className="text-destructive mb-2 font-mono text-xs">{editError}</p>}
+					<div className="flex items-center justify-end gap-1.5">
+						<Button
+							size="sm"
+							variant="ghost"
+							onClick={() => {
+								setIsEditing(false);
+								setEditedJson(safeJsonStringify(parseValueForDisplay(primaryRecord), 2));
+								setEditError('');
+							}}
+						>
+							Cancel
+						</Button>
+						<Button size="sm" onClick={() => void handleSaveEdit()}>
+							Save
+						</Button>
+					</div>
+				</div>
+			)}
 		</div>
 	);
 }

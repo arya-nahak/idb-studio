@@ -1,138 +1,13 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import '../styles/theme.css';
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-	--spacing: 4px;
-	--text-xs: 12px;
-	--text-xs--line-height: 16px;
-	--text-sm: 14px;
-	--text-sm--line-height: 20px;
-	--text-base: 16px;
-	--text-base--line-height: 24px;
-	--text-lg: 18px;
-	--text-lg--line-height: 28px;
-	--text-xl: 20px;
-	--text-xl--line-height: 28px;
-	--text-2xl: 24px;
-	--text-2xl--line-height: 32px;
-}
-
-@theme inline {
-	--radius-sm: calc(var(--radius) - 4px);
-	--radius-md: calc(var(--radius) - 2px);
-	--radius-lg: var(--radius);
-	--radius-xl: calc(var(--radius) + 4px);
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--color-card: var(--card);
-	--color-card-foreground: var(--card-foreground);
-	--color-popover: var(--popover);
-	--color-popover-foreground: var(--popover-foreground);
-	--color-primary: var(--primary);
-	--color-primary-foreground: var(--primary-foreground);
-	--color-secondary: var(--secondary);
-	--color-secondary-foreground: var(--secondary-foreground);
-	--color-muted: var(--muted);
-	--color-muted-foreground: var(--muted-foreground);
-	--color-accent: var(--accent);
-	--color-accent-foreground: var(--accent-foreground);
-	--color-destructive: var(--destructive);
-	--color-border: var(--border);
-	--tw-border-style: solid;
-	--color-input: var(--input);
-	--color-ring: var(--ring);
-	--color-chart-1: var(--chart-1);
-	--color-chart-2: var(--chart-2);
-	--color-chart-3: var(--chart-3);
-	--color-chart-4: var(--chart-4);
-	--color-chart-5: var(--chart-5);
-	--color-sidebar: var(--sidebar);
-	--color-sidebar-foreground: var(--sidebar-foreground);
-	--color-sidebar-primary: var(--sidebar-primary);
-	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-	--color-sidebar-accent: var(--sidebar-accent);
-	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-	--color-sidebar-border: var(--sidebar-border);
-	--color-sidebar-ring: var(--sidebar-ring);
-}
-
-:root {
-	--default-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-
-	--radius: 0.625rem;
-	--background: #f8fafc;
-	--foreground: #0f172a;
-	--card: #ffffff;
-	--card-foreground: #0f172a;
-	--popover: #ffffff;
-	--popover-foreground: #0f172a;
-	--primary: #2563eb;
-	--primary-foreground: #ffffff;
-	--secondary: #f1f5f9;
-	--secondary-foreground: #0f172a;
-	--muted: #f1f5f9;
-	--muted-foreground: #64748b;
-	--accent: #eff6ff;
-	--accent-foreground: #1d4ed8;
-	--destructive: #ef4444;
-	--border: #e2e8f0;
-	--input: #e2e8f0;
-	--ring: #3b82f6;
-	--chart-1: oklch(0.646 0.222 41.116);
-	--chart-2: oklch(0.6 0.118 184.704);
-	--chart-3: oklch(0.398 0.07 227.392);
-	--chart-4: oklch(0.828 0.189 84.429);
-	--chart-5: oklch(0.769 0.188 70.08);
-	--sidebar: #f1f5f9;
-	--sidebar-foreground: #0f172a;
-	--sidebar-primary: #2563eb;
-	--sidebar-primary-foreground: #ffffff;
-	--sidebar-accent: #e2e8f0;
-	--sidebar-accent-foreground: #0f172a;
-	--sidebar-border: #e2e8f0;
-	--sidebar-ring: #3b82f6;
-	color-scheme: light;
-}
-
-.dark {
-	--background: #090d16;
-	--foreground: #e2e8f0;
-	--card: #0f1623;
-	--card-foreground: #f1f5f9;
-	--popover: #111927;
-	--popover-foreground: #f1f5f9;
-	--primary: #38bdf8;
-	--primary-foreground: #082f49;
-	--secondary: #161f30;
-	--secondary-foreground: #e2e8f0;
-	--muted: #141c2b;
-	--muted-foreground: #94a3b8;
-	--accent: rgba(56, 189, 248, 0.14);
-	--accent-foreground: #7dd3fc;
-	--destructive: #f87171;
-	--border: #1e293b;
-	--input: #1e293b;
-	--ring: #38bdf8;
-	--sidebar: #0b101b;
-	--sidebar-foreground: #cbd5e1;
-	--sidebar-primary: #38bdf8;
-	--sidebar-primary-foreground: #082f49;
-	--sidebar-accent: rgba(56, 189, 248, 0.14);
-	--sidebar-accent-foreground: #7dd3fc;
-	--sidebar-border: #1e293b;
-	--sidebar-ring: #38bdf8;
-	color-scheme: dark;
-}
-
 @layer base {
 	* {
-		@apply border-border outline-ring/50;
+		@apply border-border;
 		box-sizing: border-box;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
-		text-rendering: optimizeLegibility;
 	}
 
 	html,
@@ -141,36 +16,41 @@
 		width: 100%;
 		margin: 0;
 		padding: 0;
-		font-family: var(--default-font-family);
-		font-size: 14px;
-		line-height: 1.5;
+		overflow: hidden;
+		font-family: var(--font-ui);
+		font-size: 13px;
+		line-height: 1.45;
+		-webkit-font-smoothing: antialiased;
 		@apply bg-background text-foreground;
 	}
 
-	/* Modern slim scrollbars */
-	::-webkit-scrollbar {
-		width: 7px;
-		height: 7px;
+	::selection {
+		background: var(--selected);
 	}
 
-	::-webkit-scrollbar-track {
+	:focus-visible {
+		outline: 2px solid var(--ring);
+		outline-offset: -1px;
+	}
+
+	::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+
+	::-webkit-scrollbar-track,
+	::-webkit-scrollbar-corner {
 		background: transparent;
 	}
 
 	::-webkit-scrollbar-thumb {
-		background: rgba(148, 163, 184, 0.35);
-		border-radius: 9999px;
+		background-color: var(--input);
+		background-clip: padding-box;
+		border: 3px solid transparent;
+		border-radius: 10px;
 	}
 
 	::-webkit-scrollbar-thumb:hover {
-		background: rgba(148, 163, 184, 0.55);
-	}
-
-	.dark ::-webkit-scrollbar-thumb {
-		background: rgba(100, 116, 139, 0.38);
-	}
-
-	.dark ::-webkit-scrollbar-thumb:hover {
-		background: rgba(148, 163, 184, 0.55);
+		background-color: var(--faint);
 	}
 }

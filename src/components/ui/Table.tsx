@@ -4,7 +4,10 @@ import { cn } from '@/lib/utils';
 
 function Table({ className, ...props }: Readonly<React.ComponentProps<'table'>>) {
 	return (
-		<div data-slot="table-container" className="relative w-full overflow-x-auto min-h-full flex flex-col flex-1">
+		<div
+			data-slot="table-container"
+			className="relative flex min-h-full w-full flex-1 flex-col overflow-x-auto"
+		>
 			<table
 				data-slot="table"
 				className={cn('w-full caption-bottom text-sm', className)}
@@ -45,7 +48,7 @@ function TableRow({ className, ...props }: Readonly<React.ComponentProps<'tr'>>)
 		<tr
 			data-slot="table-row"
 			className={cn(
-				'hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors',
+				'hover:bg-accent/60 data-[state=selected]:bg-selected border-b transition-colors',
 				className
 			)}
 			{...props}

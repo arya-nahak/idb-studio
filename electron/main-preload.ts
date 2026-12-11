@@ -7,16 +7,15 @@ contextBridge.exposeInMainWorld('desktopApi', {
 	isDesktop: true,
 	guestPreloadUrl,
 	companionPath,
+	setTheme: (theme: 'dark' | 'light') => ipcRenderer.send('desktop:set-theme', theme),
 	copyText: (text: string) => ipcRenderer.invoke('desktop:copy-text', text) as Promise<void>,
-	openCompanionFolder: () =>
-		ipcRenderer.invoke('desktop:open-companion-folder') as Promise<void>,
+	openCompanionFolder: () => ipcRenderer.invoke('desktop:open-companion-folder') as Promise<void>,
 	saveJsonFile: (defaultName: string, content: string) =>
 		ipcRenderer.invoke('desktop:save-json-file', { defaultName, content }) as Promise<{
 			canceled: boolean;
 			filePath?: string;
 		}>,
-	openExternal: (url: string) =>
-		ipcRenderer.invoke('desktop:open-external', url) as Promise<void>,
+	openExternal: (url: string) => ipcRenderer.invoke('desktop:open-external', url) as Promise<void>,
 
 	// Chrome DevTools Protocol (CDP)
 	cdpListTargets: (port: number) =>

@@ -7,6 +7,9 @@ import {
 	DialogTitle,
 } from '@/components/ui/Dialog';
 import { Tooltip } from '@/components/ui/Tooltip';
+import { Button } from '@/components/ui/Button';
+import { inputClassName } from '@/components/ui/Input';
+import { cn } from '@/lib/utils';
 import {
 	CdpTargetInfo,
 	ChromeTabInfo,
@@ -19,6 +22,7 @@ import {
 import { state, toggleDesktopTheme } from '@/state/state';
 import { batch } from '@preact/signals';
 import {
+	AlertTriangle,
 	ArrowLeft,
 	ArrowRight,
 	Bug,
@@ -263,7 +267,13 @@ export function AppDesktop() {
 			state.desktop.isWebviewReady.value = false;
 			state.desktop.refreshTick.value += 1;
 		}
-	}, [connectionMode, selectedExtTabId, selectedCdpWsUrl, syncOriginAndRefresh, resetInspectorTables]);
+	}, [
+		connectionMode,
+		selectedExtTabId,
+		selectedCdpWsUrl,
+		syncOriginAndRefresh,
+		resetInspectorTables,
+	]);
 
 	// Split resizer drag handlers
 	useEffect(() => {
@@ -302,9 +312,7 @@ export function AppDesktop() {
 			} else {
 				const existing = targets.find((t) => t.webSocketDebuggerUrl === selectedCdpWsUrl);
 				const preferred =
-					existing ||
-					targets.find((t) => t.url.includes('localhost')) ||
-					targets[0]!;
+					existing || targets.find((t) => t.url.includes('localhost')) || targets[0]!;
 				setSelectedCdpWsUrl(preferred.webSocketDebuggerUrl);
 			}
 		} catch (err) {
@@ -352,199 +360,180 @@ export function AppDesktop() {
 	const showWebviewPane = connectionMode === 'webview' && viewMode !== 'inspector';
 	const showInspectorPane = connectionMode !== 'webview' || viewMode !== 'browser';
 
+	const modeTabs: Array<{ mode: ConnectionMode; label: string; hint: string; Icon: typeof Globe }> =
+		[
+			{ mode: 'webview', label: 'Built-in', hint: 'Browse inside IDB Studio', Icon: Globe },
+			{
+				mode: 'extension',
+				label: 'Extension',
+				hint: 'Your signed-in Chrome tabs, via the companion extension',
+				Icon: Plug,
+			},
+			{
+				mode: 'cdp',
+				label: 'CDP',
+				hint: 'Chrome or Edge started with --remote-debugging-port',
+				Icon: Chrome,
+			},
+		];
+
+	const viewModes: Array<{ mode: ViewMode; label: string; Icon: typeof Globe }> = [
+		{ mode: 'browser', label: 'Browser only', Icon: PanelLeft },
+		{ mode: 'split', label: 'Browser and inspector', Icon: Columns2 },
+		{ mode: 'inspector', label: 'Inspector only', Icon: PanelRight },
+	];
+
+	const extTabSummary = `${extTabs.length} ${extTabs.length === 1 ? 'tab' : 'tabs'}`;
+	const codeChip = 'rounded-sm bg-muted px-1 py-px font-mono text-[12px] text-foreground';
+
 	return (
 		<div
-			id="idb-crud-app"
-			className="flex h-screen w-screen flex-col overflow-hidden bg-slate-50 text-slate-900 dark:bg-[#090d16] dark:text-slate-100"
+			id="idb-studio-app"
+			className="bg-background text-foreground flex h-screen w-screen flex-col overflow-hidden"
 		>
-			{/* Top Desktop Studio Bar */}
-			<header className="flex h-13 shrink-0 items-center justify-between gap-2.5 border-b border-slate-200/80 bg-white/90 px-3.5 backdrop-blur-md select-none dark:border-slate-800/90 dark:bg-[#0d1320]/95">
-				{/* Brand + Connection Mode Switcher */}
-				<div className="flex shrink-0 items-center gap-2.5">
-					<div className="flex items-center gap-2 pr-1">
-						<svg
-							width="24"
-							height="24"
-							viewBox="0 0 512 512"
+			<header className="bg-sidebar flex h-10 shrink-0 items-stretch gap-3 border-b pr-2 pl-3 select-none">
+				{/* Brand */}
+				<div className="flex shrink-0 items-center gap-2">
+					{/* Same artwork as build/icon.svg; fixed colors so it matches the app icon in both themes */}
+					<svg viewBox="0 0 20 20" className="size-[18px]" aria-hidden="true">
+						<rect width="20" height="20" rx="4.5" fill="#191b1c" />
+						<rect
+							x="0.25"
+							y="0.25"
+							width="19.5"
+							height="19.5"
+							rx="4.3"
 							fill="none"
-							className="shrink-0 rounded-md shadow-sm"
-							aria-hidden="true"
+							stroke="#323335"
+							strokeWidth="0.5"
+						/>
+						<g
+							fill="none"
+							stroke="#41c7ae"
+							strokeWidth="1.8"
+							strokeLinecap="round"
+							strokeLinejoin="round"
 						>
-							<defs>
-								<linearGradient id="hdrBg" x1="40" y1="30" x2="472" y2="482" gradientUnits="userSpaceOnUse">
-									<stop offset="0%" stopColor="#0B1120" />
-									<stop offset="52%" stopColor="#1E1B4B" />
-									<stop offset="100%" stopColor="#1D4ED8" />
-								</linearGradient>
-								<linearGradient id="hdrTop" x1="156" y1="120" x2="356" y2="210" gradientUnits="userSpaceOnUse">
-									<stop offset="0%" stopColor="#67E8F9" />
-									<stop offset="100%" stopColor="#818CF8" />
-								</linearGradient>
-							</defs>
-							<rect x="16" y="16" width="480" height="480" rx="116" fill="url(#hdrBg)" />
-							<path
-								d="M144 260V326C144 352.5 194.1 374 256 374C317.9 374 368 352.5 368 326V260C368 286.5 317.9 308 256 308C194.1 308 144 286.5 144 260Z"
-								fill="#38BDF8"
-								fillOpacity="0.85"
-							/>
-							<path
-								d="M144 182V240C144 266.5 194.1 288 256 288C317.9 288 368 266.5 368 240V182C368 208.5 317.9 230 256 230C194.1 230 144 208.5 144 182Z"
-								fill="#6366F1"
-							/>
-							<ellipse cx="256" cy="182" rx="112" ry="48" fill="url(#hdrTop)" />
-						</svg>
-						<span className="text-xs font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-							IDB Studio
-						</span>
-					</div>
-
-					<div className="flex items-center rounded-xl border border-slate-200/90 bg-slate-100/80 p-0.5 text-xs dark:border-slate-800 dark:bg-[#090d16]">
-						<Tooltip content="Built-in Browser Webview">
-							<button
-								type="button"
-								onClick={() => switchMode('webview')}
-								className={`flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 transition-all ${
-									connectionMode === 'webview'
-										? 'bg-white font-medium text-blue-600 shadow-xs dark:bg-slate-800 dark:text-sky-400'
-										: 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-								}`}
-							>
-								<Globe className="size-3.5" />
-								<span>Webview</span>
-							</button>
-						</Tooltip>
-						<Tooltip content="Use existing logged-in Chrome via Companion Extension (No 2nd login)">
-							<button
-								type="button"
-								onClick={() => switchMode('extension')}
-								className={`flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 transition-all ${
-									connectionMode === 'extension'
-										? 'bg-white font-medium text-blue-600 shadow-xs dark:bg-slate-800 dark:text-sky-400'
-										: 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-								}`}
-							>
-								<Plug className="size-3.5" />
-								<span>Chrome Ext</span>
-								<span
-									className={`ml-0.5 size-1.5 rounded-full ${
-										extConnected
-											? 'bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.8)]'
-											: 'bg-slate-400 dark:bg-slate-600'
-									}`}
-								/>
-							</button>
-						</Tooltip>
-						<Tooltip content="Connect to Chrome/Edge Remote Debugging (CDP port)">
-							<button
-								type="button"
-								onClick={() => switchMode('cdp')}
-								className={`flex h-7 cursor-pointer items-center gap-1.5 rounded-lg px-2.5 transition-all ${
-									connectionMode === 'cdp'
-										? 'bg-white font-medium text-blue-600 shadow-xs dark:bg-slate-800 dark:text-sky-400'
-										: 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-								}`}
-							>
-								<Chrome className="size-3.5" />
-								<span>Chrome CDP</span>
-							</button>
-						</Tooltip>
-					</div>
+							<ellipse cx="10" cy="6.4" rx="4.4" ry="1.7" />
+							<path d="M5.6 6.4v7.2c0 .95 1.97 1.7 4.4 1.7s4.4-.75 4.4-1.7V6.4" />
+							<path d="M5.6 10c0 .95 1.97 1.7 4.4 1.7s4.4-.75 4.4-1.7" />
+						</g>
+					</svg>
+					<span className="text-[13px] font-semibold">IDB Studio</span>
 				</div>
 
-				{/* Mode-specific middle controls */}
+				{/* Connection mode */}
+				<nav role="tablist" aria-label="Connection" className="flex shrink-0 items-stretch">
+					{modeTabs.map(({ mode, label, hint, Icon }) => {
+						const isActive = connectionMode === mode;
+						return (
+							<Tooltip key={mode} content={hint}>
+								<button
+									type="button"
+									role="tab"
+									aria-selected={isActive}
+									onClick={() => switchMode(mode)}
+									className={`relative flex h-10 cursor-pointer items-center gap-1.5 px-2.5 text-xs transition-colors after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:rounded-t-sm ${
+										isActive
+											? 'text-foreground after:bg-primary font-medium'
+											: 'text-muted-foreground hover:text-foreground'
+									}`}
+								>
+									<Icon className="size-3.5" />
+									<span>{label}</span>
+									{mode === 'extension' && (
+										<span
+											aria-label={extConnected ? 'connected' : 'not connected'}
+											className={`size-1.5 rounded-full ${extConnected ? 'bg-success' : 'bg-faint'}`}
+										/>
+									)}
+								</button>
+							</Tooltip>
+						);
+					})}
+				</nav>
+
+				<div className="bg-border my-2.5 w-px shrink-0" />
+
+				{/* Mode-specific controls */}
 				{connectionMode === 'webview' && (
-					<div className="flex min-w-0 flex-1 items-center gap-1.5">
+					<div className="flex min-w-0 flex-1 items-center gap-0.5">
 						<Tooltip content="Back">
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="icon-sm"
+								aria-label="Back"
 								disabled={!canGoBack}
 								onClick={() => webviewRef.current?.goBack()}
-								className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
 							>
-								<ArrowLeft className="size-3.5" />
-							</button>
+								<ArrowLeft />
+							</Button>
 						</Tooltip>
 						<Tooltip content="Forward">
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="icon-sm"
+								aria-label="Forward"
 								disabled={!canGoForward}
 								onClick={() => webviewRef.current?.goForward()}
-								className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
 							>
-								<ArrowRight className="size-3.5" />
-							</button>
+								<ArrowRight />
+							</Button>
 						</Tooltip>
 						<Tooltip content="Reload page">
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="icon-sm"
+								aria-label="Reload page"
 								onClick={() => webviewRef.current?.reload()}
-								className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
 							>
-								<RotateCw
-									className={`size-3.5 ${
-										isLoadingPage ? 'animate-spin text-blue-600 dark:text-sky-400' : ''
-									}`}
-								/>
-							</button>
+								<RotateCw className={isLoadingPage ? 'animate-spin' : undefined} />
+							</Button>
 						</Tooltip>
-						<Tooltip content="Open Demo Playground">
-							<button
-								type="button"
+						<Tooltip content="Demo playground">
+							<Button
+								variant="ghost"
+								size="icon-sm"
+								aria-label="Demo playground"
 								onClick={() => navigateTo(DEMO_URL)}
-								className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
 							>
-								<Home className="size-3.5" />
-							</button>
+								<Home />
+							</Button>
 						</Tooltip>
-						<form onSubmit={handleSubmitUrl} className="flex min-w-0 flex-1 items-center gap-1.5">
-							<div className="relative flex min-w-0 flex-1 items-center">
-								<Globe className="absolute left-3 size-3.5 text-slate-400 dark:text-slate-500" />
-								<input
-									type="text"
-									value={urlInput}
-									onInput={(e) => setUrlInput((e.target as HTMLInputElement).value)}
-									placeholder="Enter URL (e.g. localhost:3000, idb-demo://playground)"
-									className="h-8 w-full rounded-lg border border-slate-200 bg-slate-50/70 pr-3 pl-8.5 font-mono text-xs text-slate-800 outline-none transition-all focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200 dark:placeholder:text-slate-500 dark:focus:border-sky-500 dark:focus:bg-[#090d16] dark:focus:ring-sky-500/20"
-								/>
-							</div>
-							<button
-								type="submit"
-								className="h-8 shrink-0 cursor-pointer rounded-lg bg-blue-600 px-3.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-							>
-								Go
-							</button>
+						<form onSubmit={handleSubmitUrl} className="ml-1 flex min-w-0 flex-1">
+							<input
+								type="text"
+								value={urlInput}
+								// Preact's JSX types use the DOM name `spellcheck`
+								// eslint-disable-next-line react/no-unknown-property
+								spellcheck={false}
+								aria-label="Address"
+								onInput={(e) => setUrlInput((e.target as HTMLInputElement).value)}
+								onFocus={(e) => (e.target as HTMLInputElement).select()}
+								placeholder="localhost:3000"
+								className={cn(inputClassName, 'bg-background h-7 font-mono')}
+							/>
 						</form>
 					</div>
 				)}
 
 				{connectionMode === 'extension' && (
 					<div className="flex min-w-0 flex-1 items-center gap-2">
-						<span
-							className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium ${
-								extConnected
-									? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-									: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300'
-							}`}
-						>
-							<span
-								className={`size-1.5 rounded-full ${
-									extConnected ? 'bg-emerald-500' : 'bg-amber-500'
-								}`}
-							/>
-							{extConnected ? `Connected (${extTabs.length} tabs)` : 'Extension not connected'}
+						<span className="text-muted-foreground shrink-0 text-xs">
+							{extConnected ? extTabSummary : 'Not connected'}
 						</span>
-
 						<select
 							value={selectedExtTabId ?? ''}
+							aria-label="Chrome tab"
 							onChange={(e) => {
 								const val = (e.target as HTMLSelectElement).value;
 								setSelectedExtTabId(val ? Number(val) : null);
 							}}
 							disabled={extTabs.length === 0}
-							className="h-8 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 outline-none focus:border-blue-500 disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200 dark:disabled:bg-slate-900 dark:disabled:text-slate-500"
+							className={cn(inputClassName, 'bg-background h-7 flex-1 cursor-pointer')}
 						>
 							{extTabs.length === 0 ? (
-								<option value="">No Chrome tabs available — install Companion Extension</option>
+								<option value="">No tabs yet</option>
 							) : (
 								extTabs.map((t) => (
 									<option key={t.tabId} value={t.tabId}>
@@ -553,46 +542,42 @@ export function AppDesktop() {
 								))
 							)}
 						</select>
-
-						<button
-							type="button"
-							onClick={() => setExtHelpOpen(true)}
-							className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-blue-500/30 bg-blue-500/10 px-2.5 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-500/20 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-300 dark:hover:bg-sky-500/20"
-						>
-							<HelpCircle className="size-3.5" />
+						<Button variant="ghost" size="sm" onClick={() => setExtHelpOpen(true)}>
+							<HelpCircle />
 							<span>Setup</span>
-						</button>
+						</Button>
 					</div>
 				)}
 
 				{connectionMode === 'cdp' && (
 					<div className="flex min-w-0 flex-1 items-center gap-2">
-						<div className="flex shrink-0 items-center gap-1.5">
-							<span className="text-xs text-slate-500 dark:text-slate-400">Port:</span>
+						<label className="text-muted-foreground flex shrink-0 items-center gap-1.5 text-xs">
+							Port
 							<input
 								type="text"
+								inputMode="numeric"
 								value={cdpPort}
 								onInput={(e) => setCdpPort((e.target as HTMLInputElement).value)}
-								className="h-8 w-16 rounded-lg border border-slate-200 bg-white px-2 font-mono text-xs text-slate-800 outline-none focus:border-blue-500 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200"
+								className={cn(inputClassName, 'bg-background h-7 w-16 font-mono')}
 							/>
-							<button
-								type="button"
-								disabled={cdpLoading}
-								onClick={() => void handleConnectCdp()}
-								className="h-8 cursor-pointer rounded-lg bg-blue-600 px-3 text-xs font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-50 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-							>
-								{cdpLoading ? 'Scanning...' : 'Connect'}
-							</button>
-						</div>
-
+						</label>
+						<Button
+							variant="outline"
+							size="sm"
+							disabled={cdpLoading}
+							onClick={() => void handleConnectCdp()}
+						>
+							{cdpLoading ? 'Connecting…' : 'Connect'}
+						</Button>
 						<select
 							value={selectedCdpWsUrl}
+							aria-label="Chrome tab"
 							onChange={(e) => setSelectedCdpWsUrl((e.target as HTMLSelectElement).value)}
 							disabled={cdpTargets.length === 0}
-							className="h-8 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 outline-none focus:border-blue-500 disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200 dark:disabled:bg-slate-900 dark:disabled:text-slate-500"
+							className={cn(inputClassName, 'bg-background h-7 flex-1 cursor-pointer')}
 						>
 							{cdpTargets.length === 0 ? (
-								<option value="">No CDP tabs connected</option>
+								<option value="">No tabs</option>
 							) : (
 								cdpTargets.map((t) => (
 									<option key={t.id} value={t.webSocketDebuggerUrl}>
@@ -601,159 +586,117 @@ export function AppDesktop() {
 								))
 							)}
 						</select>
-
-						<button
-							type="button"
-							onClick={() => setCdpHelpOpen(true)}
-							className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-						>
-							<HelpCircle className="size-3.5" />
-							<span>How to</span>
-						</button>
+						<Button variant="ghost" size="sm" onClick={() => setCdpHelpOpen(true)}>
+							<HelpCircle />
+							<span>Help</span>
+						</Button>
 					</div>
 				)}
 
-				{/* Right: Origin Badge + Layout Switcher + Sync + Theme */}
-				<div className="flex shrink-0 items-center gap-1.5">
-					{origin && (
+				{/* Right side */}
+				<div className="flex shrink-0 items-center gap-1">
+					{origin && connectionMode !== 'webview' && (
 						<span
-							title={`Inspecting origin: ${origin}`}
-							className="hidden max-w-44 truncate rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-medium text-emerald-700 xl:inline-flex xl:items-center xl:gap-1.5 dark:text-emerald-300"
+							title={`Inspecting ${origin}`}
+							className="text-muted-foreground mr-1 hidden max-w-48 items-center gap-1.5 font-mono text-[11px] xl:flex"
 						>
-							<span className="size-1.5 shrink-0 rounded-full bg-emerald-500" />
+							<span className="bg-success size-1.5 shrink-0 rounded-full" />
 							<span className="truncate">{origin}</span>
 						</span>
 					)}
 
 					{connectionMode === 'webview' && (
-						<div className="flex items-center rounded-xl border border-slate-200/90 bg-slate-100/80 p-0.5 dark:border-slate-800 dark:bg-[#090d16]">
-							<Tooltip content="Browser only">
-								<button
-									type="button"
-									onClick={() => setViewMode('browser')}
-									className={`flex h-7 cursor-pointer items-center rounded-lg px-2 text-xs transition-all ${
-										viewMode === 'browser'
-											? 'bg-white font-medium text-blue-600 shadow-xs dark:bg-slate-800 dark:text-sky-400'
-											: 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-									}`}
-								>
-									<PanelLeft className="size-3.5" />
-								</button>
-							</Tooltip>
-							<Tooltip content="Split view (Browser + Inspector)">
-								<button
-									type="button"
-									onClick={() => setViewMode('split')}
-									className={`flex h-7 cursor-pointer items-center rounded-lg px-2 text-xs transition-all ${
-										viewMode === 'split'
-											? 'bg-white font-medium text-blue-600 shadow-xs dark:bg-slate-800 dark:text-sky-400'
-											: 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-									}`}
-								>
-									<Columns2 className="size-3.5" />
-								</button>
-							</Tooltip>
-							<Tooltip content="Inspector only">
-								<button
-									type="button"
-									onClick={() => setViewMode('inspector')}
-									className={`flex h-7 cursor-pointer items-center rounded-lg px-2 text-xs transition-all ${
-										viewMode === 'inspector'
-											? 'bg-white font-medium text-blue-600 shadow-xs dark:bg-slate-800 dark:text-sky-400'
-											: 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
-									}`}
-								>
-									<PanelRight className="size-3.5" />
-								</button>
-							</Tooltip>
+						<div className="bg-background flex items-center rounded-md border p-px">
+							{viewModes.map(({ mode, label, Icon }) => (
+								<Tooltip key={mode} content={label}>
+									<Button
+										variant="ghost"
+										size="icon-xs"
+										aria-label={label}
+										aria-pressed={viewMode === mode}
+										onClick={() => setViewMode(mode)}
+										className="rounded-[3px]"
+									>
+										<Icon />
+									</Button>
+								</Tooltip>
+							))}
 						</div>
 					)}
 
-					<Tooltip content="Sync storage from target">
-						<button
-							type="button"
+					<Tooltip content="Re-read storage from the page">
+						<Button
+							variant="ghost"
+							size="sm"
 							onClick={() => {
 								if (connectionMode === 'extension') {
 									void window.desktopApi?.extRefreshTabs();
 								}
 								void syncOriginAndRefresh();
 							}}
-							className="flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
 						>
-							<RefreshCw className="size-3.5" />
+							<RefreshCw />
 							<span className="hidden md:inline">Sync</span>
-						</button>
+						</Button>
 					</Tooltip>
 
 					{connectionMode === 'webview' && (
-						<Tooltip content="Open Webview DevTools">
-							<button
-								type="button"
+						<Tooltip content="Page DevTools">
+							<Button
+								variant="ghost"
+								size="icon-sm"
+								aria-label="Page DevTools"
 								onClick={() => webviewRef.current?.openDevTools()}
-								className="flex size-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
 							>
-								<Bug className="size-3.5" />
-							</button>
+								<Bug />
+							</Button>
 						</Tooltip>
 					)}
 
-					<Tooltip content={theme === 'dark' ? 'Switch to Light theme' : 'Switch to Dark theme'}>
-						<button
-							type="button"
-							onClick={toggleDesktopTheme}
-							className="flex size-8 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-slate-800"
+					<Tooltip content={theme === 'dark' ? 'Light theme' : 'Dark theme'}>
+						<Button
+							variant="ghost"
+							size="icon-sm"
 							aria-label="Toggle theme"
+							onClick={toggleDesktopTheme}
 						>
-							{theme === 'dark' ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-						</button>
+							{theme === 'dark' ? <Sun /> : <Moon />}
+						</Button>
 					</Tooltip>
 				</div>
 			</header>
 
-			{/* Optional CDP / Extension inline banner */}
 			{connectionMode === 'cdp' && cdpError && (
-				<div className="flex items-center justify-between gap-3 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-800 dark:text-amber-200">
-					<span>{cdpError}</span>
-					<div className="flex shrink-0 gap-2">
-						<button
-							type="button"
-							onClick={() => setCdpHelpOpen(true)}
-							className="cursor-pointer rounded-md border border-amber-500/40 bg-white/80 px-2.5 py-1 font-medium text-amber-900 hover:bg-white dark:bg-slate-900 dark:text-amber-200 dark:hover:bg-slate-800"
-						>
-							Show Launch Command
-						</button>
-						<button
-							type="button"
-							onClick={() => switchMode('extension')}
-							className="cursor-pointer rounded-md bg-blue-600 px-2.5 py-1 font-medium text-white hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-						>
-							Use Chrome Extension Instead
-						</button>
-					</div>
+				<div className="bg-warning/10 flex items-center gap-3 border-b px-3 py-1.5 text-xs">
+					<AlertTriangle className="text-warning size-3.5 shrink-0" />
+					<span className="min-w-0 flex-1">{cdpError}</span>
+					<Button variant="outline" size="xs" onClick={() => setCdpHelpOpen(true)}>
+						Launch command
+					</Button>
+					<Button variant="ghost" size="xs" onClick={() => switchMode('extension')}>
+						Use extension instead
+					</Button>
 				</div>
 			)}
 
 			{connectionMode === 'extension' && !extConnected && (
-				<div className="flex items-center justify-between gap-3 border-b border-blue-500/25 bg-blue-500/10 px-4 py-2 text-xs text-blue-800 dark:text-sky-200">
-					<span>
-						Existing logged-in Chrome tabs (like <strong>localhost:3000</strong>) inspect karne ke liye{' '}
-						<strong>chrome-companion</strong> extension ko ek baar Chrome mein Load Unpacked karein — bina dobara login ya Chrome restart ke.
+				<div className="bg-muted text-muted-foreground flex items-center gap-3 border-b px-3 py-1.5 text-xs">
+					<Plug className="size-3.5 shrink-0" />
+					<span className="min-w-0 flex-1">
+						Load the companion extension in Chrome once to inspect your signed-in tabs. No restart
+						or second login needed.
 					</span>
-					<button
-						type="button"
-						onClick={() => setExtHelpOpen(true)}
-						className="shrink-0 cursor-pointer rounded-md bg-blue-600 px-2.5 py-1 font-medium text-white hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-					>
-						Setup Steps
-					</button>
+					<Button variant="outline" size="xs" onClick={() => setExtHelpOpen(true)}>
+						Set up
+					</Button>
 				</div>
 			)}
 
-			{/* Main Split Workspace */}
+			{/* Workspace */}
 			<div ref={containerRef} className="relative flex min-h-0 flex-1 overflow-hidden">
-				{/* Left: Embedded Target Webview (always mounted so bridge stays alive) */}
+				{/* Embedded page (always mounted so the bridge stays alive) */}
 				<div
-					className="relative flex h-full shrink-0 flex-col overflow-hidden bg-slate-100 dark:bg-[#090d16]"
+					className="bg-background relative flex h-full shrink-0 flex-col overflow-hidden"
 					style={{
 						width: !showWebviewPane
 							? '0px'
@@ -764,26 +707,17 @@ export function AppDesktop() {
 					}}
 				>
 					{loadError && (
-						<div className="flex items-center justify-between gap-2 border-b border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-700 dark:text-red-300">
-							<span className="truncate">
-								Failed to load <strong>{activeUrl}</strong>: {loadError}
+						<div className="bg-destructive/10 flex items-center gap-2 border-b px-3 py-1.5 text-xs">
+							<AlertTriangle className="text-destructive size-3.5 shrink-0" />
+							<span className="min-w-0 flex-1 truncate">
+								Couldn&apos;t load <span className="font-mono">{activeUrl}</span>: {loadError}
 							</span>
-							<div className="flex shrink-0 gap-1.5">
-								<button
-									type="button"
-									onClick={() => webviewRef.current?.reload()}
-									className="cursor-pointer rounded-md border border-red-500/30 bg-white px-2 py-0.5 text-xs hover:bg-red-50 dark:bg-slate-900 dark:hover:bg-slate-800"
-								>
-									Retry
-								</button>
-								<button
-									type="button"
-									onClick={() => navigateTo(DEMO_URL)}
-									className="cursor-pointer rounded-md bg-blue-600 px-2 py-0.5 text-xs text-white hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950"
-								>
-									Demo Playground
-								</button>
-							</div>
+							<Button variant="outline" size="xs" onClick={() => webviewRef.current?.reload()}>
+								Retry
+							</Button>
+							<Button variant="ghost" size="xs" onClick={() => navigateTo(DEMO_URL)}>
+								Open demo
+							</Button>
 						</div>
 					)}
 
@@ -798,19 +732,20 @@ export function AppDesktop() {
 					{isDraggingSplit && <div className="absolute inset-0 z-20 cursor-col-resize" />}
 				</div>
 
-				{/* Resizable Divider */}
 				{showWebviewPane && showInspectorPane && (
 					<div
 						role="separator"
 						aria-orientation="vertical"
 						onMouseDown={() => setIsDraggingSplit(true)}
-						className="relative z-10 w-1 shrink-0 cursor-col-resize bg-slate-200 transition-colors hover:bg-blue-500 dark:bg-slate-800 dark:hover:bg-sky-400"
+						className={`hover:bg-primary relative z-10 w-px shrink-0 cursor-col-resize transition-colors after:absolute after:inset-y-0 after:-right-1 after:-left-1 ${
+							isDraggingSplit ? 'bg-primary' : 'bg-border'
+						}`}
 					/>
 				)}
 
-				{/* Right: IDB Studio Inspector */}
+				{/* Inspector */}
 				<div
-					className="relative min-w-0 flex-1 overflow-hidden bg-slate-50 dark:bg-[#090d16]"
+					className="bg-background relative min-w-0 flex-1 overflow-hidden"
 					style={{
 						display: showInspectorPane ? 'block' : 'none',
 					}}
@@ -820,92 +755,96 @@ export function AppDesktop() {
 				</div>
 			</div>
 
-			{/* Chrome Companion Extension Setup Dialog */}
+			{/* Companion extension setup */}
 			<Dialog open={extHelpOpen} onOpenChange={setExtHelpOpen}>
 				<DialogContent className="max-w-lg">
 					<DialogHeader>
-						<DialogTitle>Connect Your Logged-in Chrome (Zero Re-login)</DialogTitle>
+						<DialogTitle>Set up the Chrome extension</DialogTitle>
 						<DialogDescription>
-							Load the companion extension once in your existing Chrome browser. It bridges your logged-in tabs (like localhost:3000) to IDB Studio.
+							The companion extension lets IDB Studio read storage from the tabs you already have
+							open in Chrome, signed in as you.
 						</DialogDescription>
 					</DialogHeader>
-					<div className="space-y-3 py-2 text-xs text-slate-600 dark:text-slate-300">
-						<ol className="list-decimal space-y-2.5 pl-4">
-							<li>
-								Open <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-800 dark:text-sky-300">chrome://extensions</code> in your Chrome browser and enable <strong>Developer mode</strong> (top right).
-							</li>
-							<li>
-								Click <strong>Load unpacked</strong> and select this folder:
-								<div className="mt-1.5 flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2 font-mono text-[11px] text-slate-800 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200">
-									<span className="min-w-0 flex-1 truncate">{companionPath}</span>
-									<button
-										type="button"
-										onClick={() => void handleCopy('extPath', companionPath)}
-										className="flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-sans hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700"
-									>
-										{copiedText === 'extPath' ? (
-											<Check className="size-3 text-emerald-500" />
-										) : (
-											<Copy className="size-3" />
-										)}
-										<span>{copiedText === 'extPath' ? 'Copied' : 'Copy'}</span>
-									</button>
-									<button
-										type="button"
-										onClick={() => void window.desktopApi?.openCompanionFolder()}
-										className="flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-1 text-xs font-sans font-medium text-blue-700 hover:bg-blue-500/20 dark:text-sky-300"
-									>
-										<FolderOpen className="size-3" />
-										<span>Open Folder</span>
-									</button>
-								</div>
-							</li>
-							<li>
-								Your open Chrome tabs (including <strong>localhost:3000</strong>) will appear automatically in the <strong>Chrome Ext</strong> tab selector above.
-							</li>
-						</ol>
-					</div>
+					<ol className="text-muted-foreground marker:text-faint list-decimal space-y-3 pl-4 text-[13px]">
+						<li>
+							Open <span className={codeChip}>chrome://extensions</span> and turn on{' '}
+							<span className="text-foreground">Developer mode</span>.
+						</li>
+						<li>
+							Click <span className="text-foreground">Load unpacked</span> and choose this folder:
+							<div className="bg-background text-foreground mt-1.5 flex items-center gap-1 rounded-md border py-1 pr-1 pl-2.5 font-mono text-[11px]">
+								<span className="min-w-0 flex-1 truncate" title={companionPath}>
+									{companionPath}
+								</span>
+								<Button
+									variant="ghost"
+									size="xs"
+									onClick={() => void handleCopy('extPath', companionPath)}
+									className={
+										copiedText === 'extPath' ? 'text-success hover:text-success' : undefined
+									}
+								>
+									{copiedText === 'extPath' ? <Check /> : <Copy />}
+									<span className="font-sans">{copiedText === 'extPath' ? 'Copied' : 'Copy'}</span>
+								</Button>
+								<Button
+									variant="outline"
+									size="xs"
+									onClick={() => void window.desktopApi?.openCompanionFolder()}
+								>
+									<FolderOpen />
+									<span className="font-sans">Open folder</span>
+								</Button>
+							</div>
+						</li>
+						<li>
+							Your open tabs show up in the tab picker under{' '}
+							<span className="text-foreground">Extension</span>.
+						</li>
+					</ol>
 				</DialogContent>
 			</Dialog>
 
-			{/* Chrome CDP Setup Dialog */}
+			{/* CDP setup */}
 			<Dialog open={cdpHelpOpen} onOpenChange={setCdpHelpOpen}>
 				<DialogContent className="max-w-lg">
 					<DialogHeader>
-						<DialogTitle>Connect via Chrome DevTools Protocol (CDP)</DialogTitle>
+						<DialogTitle>Connect over DevTools Protocol</DialogTitle>
 						<DialogDescription>
-							CDP lets IDB Studio inspect any Chrome/Edge tab started with remote debugging enabled.
+							Works with any Chrome or Edge window started with remote debugging turned on.
 						</DialogDescription>
 					</DialogHeader>
-					<div className="space-y-3 py-2 text-xs text-slate-600 dark:text-slate-300">
+					<div className="text-muted-foreground space-y-3 text-[13px]">
 						<p>
-							Launch Chrome with remote debugging on port <strong>{cdpPort || '9222'}</strong> (note: recent Chrome requires a separate <code>--user-data-dir</code> if another Chrome window is already open):
+							Start Chrome with debugging on port{' '}
+							<span className={codeChip}>{cdpPort || '9222'}</span>. Recent versions also need a
+							separate <span className={codeChip}>--user-data-dir</span> if Chrome is already
+							running.
 						</p>
-						<div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2 font-mono text-[11px] text-slate-800 dark:border-slate-800 dark:bg-[#090d16] dark:text-slate-200">
-							<Terminal className="size-3.5 shrink-0 text-slate-400" />
+						<div className="bg-background text-foreground flex items-start gap-2 rounded-md border py-1.5 pr-1 pl-2.5 font-mono text-[11px]">
+							<Terminal className="text-faint mt-0.5 size-3.5 shrink-0" />
 							<span className="min-w-0 flex-1 break-all">
-								chrome.exe --remote-debugging-port={cdpPort || '9222'} --user-data-dir="%TEMP%\chrome-debug"
+								chrome.exe --remote-debugging-port={cdpPort || '9222'}{' '}
+								--user-data-dir=&quot;%TEMP%\chrome-debug&quot;
 							</span>
-							<button
-								type="button"
+							<Button
+								variant="ghost"
+								size="xs"
 								onClick={() =>
 									void handleCopy(
 										'cdpCmd',
 										`chrome.exe --remote-debugging-port=${cdpPort || '9222'} --user-data-dir="%TEMP%\\chrome-debug"`
 									)
 								}
-								className="flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-xs font-sans hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700"
+								className={copiedText === 'cdpCmd' ? 'text-success hover:text-success' : undefined}
 							>
-								{copiedText === 'cdpCmd' ? (
-									<Check className="size-3 text-emerald-500" />
-								) : (
-									<Copy className="size-3" />
-								)}
-								<span>{copiedText === 'cdpCmd' ? 'Copied' : 'Copy'}</span>
-							</button>
+								{copiedText === 'cdpCmd' ? <Check /> : <Copy />}
+								<span className="font-sans">{copiedText === 'cdpCmd' ? 'Copied' : 'Copy'}</span>
+							</Button>
 						</div>
-						<p className="text-slate-500 dark:text-slate-400">
-							Tip: If you don&apos;t want to restart Chrome or use flags, switch to <strong>Chrome Ext</strong> mode instead.
+						<p className="text-xs">
+							Don&apos;t want to restart Chrome? Use the{' '}
+							<span className="text-foreground">Extension</span> mode instead.
 						</p>
 					</div>
 				</DialogContent>

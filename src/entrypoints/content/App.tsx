@@ -4,7 +4,7 @@ import '@/state/subscribers';
 
 export function App() {
 	return (
-		<div id="idb-crud-app">
+		<div id="idb-studio-app">
 			<Drawer>
 				<Panels />
 			</Drawer>

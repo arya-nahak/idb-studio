@@ -14,8 +14,8 @@ interface TooltipProps {
 const getTooltipContainer = () => {
 	const shadowRoot = getShadowRoot();
 	return (
-		shadowRoot?.querySelector('#idb-crud-app') ||
-		shadowRoot?.getElementById('idb-crud-content-root') ||
+		shadowRoot?.querySelector('#idb-studio-app') ||
+		shadowRoot?.getElementById('idb-studio-content-root') ||
 		shadowRoot ||
 		document.body
 	);
@@ -113,7 +113,7 @@ export function Tooltip({
 			? createPortal(
 					<div
 						className={cn(
-							'pointer-events-none fixed scale-100 rounded-lg border border-slate-700/60 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-50 opacity-100 shadow-lg transition-opacity duration-150 select-none dark:border-slate-700 dark:bg-slate-800'
+							'bg-foreground text-background shadow-popover pointer-events-none fixed rounded-md px-2 py-1 text-[11px] leading-tight select-none'
 						)}
 						style={{
 							top: position.top,

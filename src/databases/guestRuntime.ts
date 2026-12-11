@@ -584,7 +584,7 @@ function storageImportRecords(payload: { storageType: StorageKind; jsonData: any
 	const storage = getWebStorage(payload.storageType);
 	for (const row of payload.jsonData) {
 		if (typeof row !== 'object' || row === null) {
-			throw new Error('row must be an object, use the idb-crud exported json file');
+			throw new Error('row must be an object, use a JSON file exported from IDB Studio');
 		}
 		if (!('key' in row) || !('value' in row)) {
 			throw new Error('key and value are required for localStorage/sessionStorage');

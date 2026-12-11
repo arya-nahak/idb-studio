@@ -4,6 +4,10 @@ import * as ResizablePrimitive from 'react-resizable-panels';
 
 import { cn } from '@/lib/utils';
 
+/** 1px divider between panes, with a wider invisible hit area. */
+export const paneHandleClassName =
+	'relative w-px shrink-0 bg-border transition-colors after:absolute after:inset-y-0 after:-right-1 after:-left-1 after:z-10 hover:bg-primary data-[resize-handle-state=drag]:bg-primary';
+
 function ResizablePanelGroup({
 	className,
 	...props
@@ -24,7 +28,10 @@ function ResizablePanel({ ...props }: React.ComponentProps<typeof ResizablePrimi
 	return <ResizablePrimitive.Panel data-slot="resizable-panel" {...props} />;
 }
 
-interface ResizableHandleProps extends Omit<React.ComponentProps<typeof ResizablePrimitive.PanelResizeHandle>, 'children'> {
+interface ResizableHandleProps extends Omit<
+	React.ComponentProps<typeof ResizablePrimitive.PanelResizeHandle>,
+	'children'
+> {
 	withHandle?: boolean;
 	children?: React.ReactNode;
 }

@@ -26,7 +26,12 @@ import { FloatingActionBar } from '@/components/dataTable/FloatingActionBar';
 import { Loader } from '@/components/ui/Loader';
 import { useSignalEffect } from '@preact/signals';
 import { Panel3 } from '@/components/panels/panel3/Panel3';
-import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/Resizable';
+import {
+	paneHandleClassName,
+	ResizableHandle,
+	ResizablePanel,
+	ResizablePanelGroup,
+} from '@/components/ui/Resizable';
 import { TableFilterBar } from '@/components/dataTable/TableFilterBar';
 
 interface DataTableProps<TData, TValue> {
@@ -37,7 +42,8 @@ interface DataTableProps<TData, TValue> {
 
 function valueToString(val: unknown): string {
 	if (typeof val === 'string') return val;
-	if (typeof val === 'number' || typeof val === 'boolean' || typeof val === 'bigint') return String(val);
+	if (typeof val === 'number' || typeof val === 'boolean' || typeof val === 'bigint')
+		return String(val);
 	if (val === null) return 'null';
 	if (val instanceof Date) return val.toISOString();
 	if (typeof val === 'object') {
@@ -157,63 +163,54 @@ export function DataTable<TData, TValue>({
 	const hasRows = (table.getRowModel().rows?.length ?? 0) > 0;
 
 	return (
-		<div className="relative flex h-full flex-col min-w-0 bg-slate-50/70 dark:bg-[#090d16]">
-			{/* Top Header Toolbar: Spans full width across table and inspector */}
+		<div className="bg-background relative flex h-full min-w-0 flex-col">
 			<TableToolbar
 				table={table}
 				isFilterOpen={isFilterOpen}
 				onToggleFilter={() => setIsFilterOpen((prev) => !prev)}
 			/>
 
-			{/* Content Area with the two separate rounded bordered boxes */}
-			<div className="flex-1 min-h-0 px-4 pt-2 pb-3 min-w-0">
-				<ResizablePanelGroup direction="horizontal" className="h-full w-full">
-					{/* Center Pane: Table Area */}
-					<ResizablePanel defaultSize={68} minSize={35} className="min-w-0">
-						<div className="flex h-full flex-col min-w-0">
-							{/* Filter Bar placed ABOVE the table box, within table area */}
-							{isFilterOpen && (
-								<div className="pb-2.5 shrink-0">
-									<TableFilterBar
-										table={table}
-										columns={state.dataTable.columns.value.filter(
-											(col) => Boolean(col && col.trim() && col !== 'select')
-										)}
-										onClose={() => setIsFilterOpen(false)}
-									/>
-								</div>
-							)}
+			{isFilterOpen && (
+				<TableFilterBar
+					table={table}
+					columns={state.dataTable.columns.value.filter((col) =>
+						Boolean(col && col.trim() && col !== 'select')
+					)}
+					onClose={() => setIsFilterOpen(false)}
+				/>
+			)}
 
-							{/* Table Box */}
-							<div className="relative flex flex-1 min-h-0 flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800/90 dark:bg-[#0f1623]">
-								{/* Table Content Area */}
-								<div className="relative min-h-0 flex-1 overflow-auto flex flex-col">
-									{isLoading && <Loader />}
-									<Table
-										className={`w-full border-collapse text-left ${
-											hasRows ? '' : 'h-full flex-1'
-										}`}
-									>
-										{columns.length > 0 && (
-											<TableHeader className="sticky top-0 z-10 border-b border-slate-200/80 bg-slate-50/95 backdrop-blur-sm dark:border-slate-800 dark:bg-[#111927]/95">
-												{table.getHeaderGroups().map((headerGroup) => (
-													<TableRow key={headerGroup.id} className="h-11 border-b border-slate-200/80 dark:border-slate-800">
-														{headerGroup.headers.map((header) => {
-															return (
-																<TableHead
-																	key={header.id}
-																	className="h-11 px-4 py-2 text-xs font-semibold text-slate-700 select-none bg-transparent dark:text-slate-300"
-																>
-																	{header.isPlaceholder
-																		? null
-																		: flexRender(header.column.columnDef.header, header.getContext())}
-																</TableHead>
-															);
-														})}
-													</TableRow>
-												))}
-											</TableHeader>
-										)}
+			<div className="min-h-0 min-w-0 flex-1">
+				<ResizablePanelGroup direction="horizontal" className="h-full w-full">
+					{/* Records */}
+					<ResizablePanel defaultSize={66} minSize={35} className="min-w-0">
+						<div className="bg-card relative flex h-full min-w-0 flex-col">
+							{isLoading && <Loader />}
+							<div className="relative flex min-h-0 flex-1 flex-col overflow-auto">
+								<Table
+									className={`w-full border-collapse text-left ${hasRows ? '' : 'h-full flex-1'}`}
+								>
+									{columns.length > 0 && (
+										<TableHeader className="bg-muted sticky top-0 z-10">
+											{table.getHeaderGroups().map((headerGroup) => (
+												<TableRow
+													key={headerGroup.id}
+													className="h-8 border-b shadow-[0_1px_0_var(--border)] hover:bg-transparent"
+												>
+													{headerGroup.headers.map((header) => (
+														<TableHead
+															key={header.id}
+															className="border-border/60 text-muted-foreground h-8 border-r px-3 py-0 text-xs font-medium select-none last:border-r-0"
+														>
+															{header.isPlaceholder
+																? null
+																: flexRender(header.column.columnDef.header, header.getContext())}
+														</TableHead>
+													))}
+												</TableRow>
+											))}
+										</TableHeader>
+									)}
 									<TableBody className={hasRows ? undefined : 'h-full flex-1'}>
 										{hasRows ? (
 											table.getRowModel().rows.map((row) => {
@@ -221,16 +218,17 @@ export function DataTable<TData, TValue>({
 												return (
 													<TableRow
 														key={row.id}
-														data-state={isSelected && 'selected'}
+														data-state={isSelected ? 'selected' : undefined}
+														aria-selected={isSelected}
 														onClick={() => row.toggleSelected()}
-														className={`cursor-pointer transition-colors ${
+														className={`border-border/70 h-8 cursor-default border-b transition-none ${
 															isSelected
-																? '!border-l-[3px] !border-l-blue-600 bg-blue-50/90 hover:bg-blue-50 dark:!border-l-sky-400 dark:bg-sky-500/12 dark:hover:bg-sky-500/18'
-																: 'border-b !border-l-[3px] border-slate-100 !border-l-transparent hover:bg-slate-50/80 dark:border-slate-800/70 dark:hover:bg-slate-800/40'
+																? 'bg-selected hover:bg-selected shadow-[inset_2px_0_0_var(--primary)]'
+																: 'hover:bg-accent/60'
 														}`}
 													>
 														{row.getVisibleCells().map((cell) => (
-															<TableCell key={cell.id} className="max-w-xs px-4 py-3 text-xs truncate">
+															<TableCell key={cell.id} className="max-w-xs truncate px-3 py-0">
 																{flexRender(cell.column.columnDef.cell, cell.getContext())}
 															</TableCell>
 														))}
@@ -241,9 +239,9 @@ export function DataTable<TData, TValue>({
 											<TableRow className="h-full hover:bg-transparent">
 												<TableCell
 													colSpan={Math.max(columns.length, 1)}
-													className="h-full text-center text-xs text-slate-400 align-middle dark:text-slate-500"
+													className="text-faint h-full text-center align-middle text-xs"
 												>
-													No records found.
+													{isLoading ? '' : 'No records'}
 												</TableCell>
 											</TableRow>
 										)}
@@ -251,23 +249,16 @@ export function DataTable<TData, TValue>({
 								</Table>
 							</div>
 
-							{/* Floating Bottom Action Bar */}
 							<FloatingActionBar selectedCount={selectedRowCount} />
-
-							{/* Bottom Pagination: Belongs to table, stays strictly inside/below the table area */}
 							<Pagination table={table} />
 						</div>
-					</div>
 					</ResizablePanel>
 
-					{/* Resizable Divider Handle between Table Box and Inspector Box */}
-					<ResizableHandle className="w-2.5 mx-0.5 cursor-col-resize flex items-center justify-center transition-colors hover:bg-blue-500/10 rounded-full group dark:hover:bg-sky-500/15">
-						<div className="w-1 h-6 rounded-full bg-slate-300 group-hover:bg-blue-500 transition-colors dark:bg-slate-700 dark:group-hover:bg-sky-400" />
-					</ResizableHandle>
+					<ResizableHandle className={paneHandleClassName} />
 
-					{/* Right Pane: Selected Record Inspector Box */}
-					<ResizablePanel defaultSize={32} minSize={20} maxSize={50} className="min-w-0">
-						<div className="flex h-full flex-col rounded-xl border border-slate-200/90 bg-white shadow-xs overflow-hidden dark:border-slate-800/90 dark:bg-[#0f1623]">
+					{/* Record inspector */}
+					<ResizablePanel defaultSize={34} minSize={20} maxSize={55} className="min-w-0">
+						<div className="bg-card flex h-full flex-col overflow-hidden">
 							<Panel3 />
 						</div>
 					</ResizablePanel>

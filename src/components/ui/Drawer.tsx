@@ -19,7 +19,7 @@ function createOverlay() {
 	overlay.style.height = '100%';
 	overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
 	overlay.style.zIndex = '99999999';
-	overlay.id = 'idb-crud-overlay';
+	overlay.id = 'idb-studio-overlay';
 
 	document.body.append(overlay);
 
@@ -42,7 +42,7 @@ function createOverlay() {
 }
 
 function removeOverlay(docStyles: DocStyles) {
-	const overlay = document.getElementById('idb-crud-overlay');
+	const overlay = document.getElementById('idb-studio-overlay');
 	if (overlay?.parentNode) overlay.parentNode.removeChild(overlay); // eslint-disable-line unicorn/prefer-dom-node-remove
 
 	document.documentElement.style.position = docStyles.position;
@@ -57,7 +57,7 @@ export function Drawer({
 	children: React.ReactNode;
 }>) {
 	const [openDrawer, setOpenDrawer] = useState(false);
-	const idbCrudDrawerRef = createRef();
+	const drawerRef = createRef();
 	const [isContentVisible, setIsContentVisible] = useState(false);
 	const [docStyles, setDocStyles] = useState<DocStyles | null>(null);
 
@@ -74,14 +74,14 @@ export function Drawer({
 
 	useEffect(() => {
 		if (openDrawer) {
-			idbCrudDrawerRef.current.focus();
+			drawerRef.current.focus();
 			setTimeout(() => {
 				const docStyles = createOverlay();
 				setDocStyles(docStyles);
 				setIsContentVisible(true);
 			}, 100);
 		} else {
-			idbCrudDrawerRef.current.blur();
+			drawerRef.current.blur();
 			setIsContentVisible(false);
 			setTimeout(() => {
 				if (docStyles) removeOverlay(docStyles);
@@ -92,15 +92,15 @@ export function Drawer({
 
 	return (
 		<div
-			ref={idbCrudDrawerRef}
+			ref={drawerRef}
 			tabIndex={-1} // focusable
 			className={`fixed top-0 right-0 h-full outline-none! ${
 				openDrawer ? 'w-[98%]' : 'w-0'
-			} transform bg-white transition-all duration-500 ease-in-out`}
+			} bg-background transform transition-all duration-500 ease-in-out`}
 		>
 			<button
 				onClick={() => setOpenDrawer(false)}
-				className={`bg-accent absolute bottom-[50%] -left-5 flex h-24 w-5 cursor-pointer items-center justify-center rounded-tl-md rounded-bl-md ${
+				className={`bg-card text-muted-foreground hover:text-foreground absolute bottom-[50%] -left-5 flex h-24 w-5 cursor-pointer items-center justify-center rounded-tl-md rounded-bl-md border border-r-0 ${
 					openDrawer ? 'visible' : 'invisible'
 				}`}
 			>

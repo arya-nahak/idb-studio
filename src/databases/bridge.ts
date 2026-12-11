@@ -29,6 +29,7 @@ export interface DesktopApi {
 	isDesktop: boolean;
 	guestPreloadUrl: string;
 	companionPath: string;
+	setTheme?: (theme: 'dark' | 'light') => void;
 	copyText: (text: string) => Promise<void>;
 	openCompanionFolder: () => Promise<void>;
 	saveJsonFile: (
@@ -116,8 +117,7 @@ export function setActiveWebview(webview: WebviewElement | null) {
 		const ipcEvent = event as CustomEvent & { channel?: string; args?: any[] };
 		if (ipcEvent.channel !== 'idb-bridge:response') return;
 		const payload = ipcEvent.args?.[0] as
-			| { requestId: string; ok: boolean; data?: any; error?: string }
-			| undefined;
+			{ requestId: string; ok: boolean; data?: any; error?: string } | undefined;
 		if (!payload?.requestId) return;
 
 		const pending = pendingRequests.get(payload.requestId);

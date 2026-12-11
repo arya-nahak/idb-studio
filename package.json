@@ -1,12 +1,17 @@
 {
-	"name": "idb-crud",
-	"description": "An open-source Chrome extension for managing various types of browser storage and databases with an intuitive interface",
+	"name": "idb-studio",
+	"productName": "IDB Desktop View",
+	"description": "Desktop app and browser extension for inspecting and editing IndexedDB, LocalStorage and SessionStorage of any website",
 	"private": true,
 	"version": "3.0.1",
 	"type": "module",
 	"license": "GPL-3.0-only",
-	"homepage": "https://github.com/haroonwaves/idb-crud",
-	"author": "Usman Haroon <haroonusman00@gmail.com> (https://haroonwaves.github.io)",
+	"homepage": "https://github.com/arya-nahak/idb-studio",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/arya-nahak/idb-studio.git"
+	},
+	"author": "IDB Studio Contributors",
 	"main": "dist-electron/main.cjs",
 	"scripts": {
 		"dev": "wxt",

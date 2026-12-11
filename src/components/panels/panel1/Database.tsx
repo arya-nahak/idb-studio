@@ -4,6 +4,7 @@ import { storageBridge } from '@/databases/bridge';
 import { ChevronRight, ChevronDown, Database as DbIcon, Folder, FolderOpen } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'preact/hooks';
 import { DbType, state } from '@/state/state';
+import { treeItemClassName } from '@/components/panels/panel1/treeItem';
 
 type DatabaseProps = {
 	dbName: string;
@@ -76,57 +77,50 @@ export function Database({ dbName, selectedDbType, filterQuery = '' }: Readonly<
 		return null;
 	}
 
+	const Chevron = open ? ChevronDown : ChevronRight;
+
 	return (
-		<div className="mb-0.5">
+		<div>
 			<button
 				type="button"
-				className="flex w-full cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-slate-700 transition-colors hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/70"
+				aria-expanded={open}
+				className={treeItemClassName(false, 'text-foreground gap-1 pl-1')}
 				onClick={() => setOpen(!open)}
 			>
-				<span className="text-slate-400 dark:text-slate-500">
-					{open ? (
-						<ChevronDown className="size-3.5 shrink-0" strokeWidth={1.75} />
-					) : (
-						<ChevronRight className="size-3.5 shrink-0" strokeWidth={1.75} />
-					)}
+				<Chevron className="text-faint size-3.5 shrink-0" strokeWidth={1.75} />
+				<DbIcon className="text-muted-foreground size-3.5 shrink-0" strokeWidth={1.75} />
+				<span className="truncate font-medium">{dbName}</span>
+				<span className="text-faint ml-auto pl-2 font-mono text-[11px] tabular-nums">
+					{tables.length}
 				</span>
-				<DbIcon className="size-3.5 shrink-0 text-blue-600 dark:text-sky-400" strokeWidth={1.75} />
-				<span className="truncate font-medium text-slate-800 dark:text-slate-100">{dbName}</span>
 			</button>
 
 			{open && (
-				<div className="ml-3.5 space-y-0.5 border-l border-slate-200/80 pl-2 dark:border-slate-800">
+				<div className="ml-[13px] border-l pl-1.5">
 					{filteredTables.length > 0 ? (
 						filteredTables.map((table) => {
-							// Check if this table looks like a grouped folder (e.g. databases/logs or just table)
+							// Tables named "folder/name" are grouped under a collapsible folder
 							if (table.includes('/')) {
 								const parts = table.split('/');
 								const folder = parts[0] || 'folder';
 								const isFolderOpen = openFolders[folder] ?? true;
+								const FolderChevron = isFolderOpen ? ChevronDown : ChevronRight;
+								const FolderIcon = isFolderOpen ? FolderOpen : Folder;
 
 								return (
-									<div key={table} className="space-y-0.5">
+									<div key={table}>
 										<button
 											type="button"
+											aria-expanded={isFolderOpen}
 											onClick={() => toggleFolder(folder)}
-											className="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-xs text-slate-600 hover:bg-slate-200/60 dark:text-slate-400 dark:hover:bg-slate-800/70"
+											className={treeItemClassName(false, 'gap-1 pl-1')}
 										>
-											<span className="text-slate-400 dark:text-slate-500">
-												{isFolderOpen ? (
-													<ChevronDown className="size-3 shrink-0" strokeWidth={1.75} />
-												) : (
-													<ChevronRight className="size-3 shrink-0" strokeWidth={1.75} />
-												)}
-											</span>
-											{isFolderOpen ? (
-												<FolderOpen className="size-3.5 text-slate-400 dark:text-slate-500" strokeWidth={1.75} />
-											) : (
-												<Folder className="size-3.5 text-slate-400 dark:text-slate-500" strokeWidth={1.75} />
-											)}
+											<FolderChevron className="text-faint size-3.5 shrink-0" strokeWidth={1.75} />
+											<FolderIcon className="text-faint size-3.5 shrink-0" strokeWidth={1.75} />
 											<span className="truncate">{folder}</span>
 										</button>
 										{isFolderOpen && (
-											<div className="ml-4 border-l border-slate-200/80 pl-1.5 dark:border-slate-800">
+											<div className="ml-[13px] border-l pl-1.5">
 												<Table table={table} dbName={dbName} />
 											</div>
 										)}
@@ -137,7 +131,7 @@ export function Database({ dbName, selectedDbType, filterQuery = '' }: Readonly<
 							return <Table key={table} table={table} dbName={dbName} />;
 						})
 					) : (
-						<div className="px-2 py-1 text-[11px] text-gray-400">No tables</div>
+						<div className="text-faint px-2 py-1 text-xs">No object stores</div>
 					)}
 				</div>
 			)}
