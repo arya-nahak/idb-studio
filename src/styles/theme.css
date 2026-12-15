@@ -6,7 +6,22 @@
   border-border, bg-primary, ...). To retheme, change the values here.
 */
 
+/* Pixel scale, not rem: the extension runs inside host pages that may change the root font-size */
 @theme {
+	--spacing: 4px;
+	--text-xs: 13px;
+	--text-xs--line-height: 18px;
+	--text-sm: 14px;
+	--text-sm--line-height: 20px;
+	--text-base: 16px;
+	--text-base--line-height: 24px;
+	--text-lg: 18px;
+	--text-lg--line-height: 26px;
+	--text-xl: 21px;
+	--text-xl--line-height: 28px;
+	--text-2xl: 24px;
+	--text-2xl--line-height: 32px;
+
 	--radius-xs: 2px;
 	--radius-sm: 3px;
 	--radius-md: 4px;

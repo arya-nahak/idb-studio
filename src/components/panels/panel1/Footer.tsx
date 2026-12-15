@@ -11,7 +11,7 @@ import {
 
 export function Panel1Footer() {
 	const [infoOpen, setInfoOpen] = useState(false);
-	const version = process.env.APP_VERSION || '3.0.1';
+	const version = process.env.APP_VERSION ?? 'dev';
 
 	return (
 		<>
@@ -27,7 +27,7 @@ export function Panel1Footer() {
 					</button>
 				</Tooltip>
 
-				<span className="text-faint px-1.5 font-mono text-[11px]">v{version}</span>
+				<span className="text-faint px-1.5 font-mono text-[12px]">v{version}</span>
 			</div>
 
 			<Dialog open={infoOpen} onOpenChange={setInfoOpen}>
@@ -38,7 +38,7 @@ export function Panel1Footer() {
 							Inspect and edit IndexedDB, LocalStorage and SessionStorage of any website.
 						</DialogDescription>
 					</DialogHeader>
-					<div className="text-muted-foreground space-y-3 text-[13px]">
+					<div className="text-muted-foreground space-y-3 text-[14px]">
 						<p>
 							Version <span className="text-foreground font-mono">{version}</span>
 						</p>

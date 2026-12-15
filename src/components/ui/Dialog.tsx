@@ -254,7 +254,7 @@ function DialogTitle({ className, ...props }: Readonly<React.ComponentProps<'h2'
 	return (
 		<h2
 			data-slot="dialog-title"
-			className={cn('text-foreground text-[15px] leading-tight font-semibold', className)}
+			className={cn('text-foreground text-[16px] leading-tight font-semibold', className)}
 			{...props}
 		/>
 	);
@@ -264,7 +264,7 @@ function DialogDescription({ className, ...props }: Readonly<React.ComponentProp
 	return (
 		<p
 			data-slot="dialog-description"
-			className={cn('text-muted-foreground text-[13px] leading-relaxed', className)}
+			className={cn('text-muted-foreground text-[14px] leading-relaxed', className)}
 			{...props}
 		/>
 	);

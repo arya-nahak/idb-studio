@@ -158,7 +158,7 @@ function DropdownMenuLabel({
 			data-slot="dropdown-menu-label"
 			data-inset={inset}
 			className={cn(
-				'text-muted-foreground px-2 py-1.5 text-[11px] font-medium data-[inset]:pl-8',
+				'text-muted-foreground px-2 py-1.5 text-[13px] font-medium data-[inset]:pl-8',
 				className as string
 			)}
 			{...props}
@@ -183,7 +183,7 @@ function DropdownMenuShortcut({ className, ...props }: Readonly<React.ComponentP
 	return (
 		<span
 			data-slot="dropdown-menu-shortcut"
-			className={cn('text-faint ml-auto font-mono text-[11px]', className)}
+			className={cn('text-faint ml-auto font-mono text-[12px]', className)}
 			{...props}
 		/>
 	);

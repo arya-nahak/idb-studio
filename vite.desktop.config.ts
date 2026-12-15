@@ -23,6 +23,8 @@ export default defineConfig({
 		emptyOutDir: true,
 	},
 	server: {
+		// Pin to IPv4: 'localhost' can resolve to ::1 only, which electron/dev.mjs would not reach
+		host: '127.0.0.1',
 		port: 5173,
 		strictPort: true,
 	},

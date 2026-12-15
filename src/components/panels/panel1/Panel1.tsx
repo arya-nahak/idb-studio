@@ -164,7 +164,7 @@ export function Panel1() {
 						>
 							<span className="flex min-w-0 items-center gap-2">
 								<CurrentIcon className="text-muted-foreground size-3.5 shrink-0" strokeWidth={2} />
-								<span className="truncate text-[13px] font-semibold">{currentStorageLabel}</span>
+								<span className="truncate text-[14px] font-semibold">{currentStorageLabel}</span>
 							</span>
 							<ChevronDown className="text-faint size-3.5 shrink-0 transition-transform group-data-[state=open]:rotate-180" />
 						</button>

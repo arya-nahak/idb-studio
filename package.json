@@ -3,7 +3,7 @@
 	"productName": "IDB Desktop View",
 	"description": "Desktop app and browser extension for inspecting and editing IndexedDB, LocalStorage and SessionStorage of any website",
 	"private": true,
-	"version": "3.0.1",
+	"version": "3.1.0",
 	"type": "module",
 	"license": "GPL-3.0-only",
 	"homepage": "https://github.com/arya-nahak/idb-studio",

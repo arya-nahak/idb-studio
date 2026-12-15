@@ -384,7 +384,7 @@ export function AppDesktop() {
 	];
 
 	const extTabSummary = `${extTabs.length} ${extTabs.length === 1 ? 'tab' : 'tabs'}`;
-	const codeChip = 'rounded-sm bg-muted px-1 py-px font-mono text-[12px] text-foreground';
+	const codeChip = 'rounded-sm bg-muted px-1 py-px font-mono text-[13px] text-foreground';
 
 	return (
 		<div
@@ -419,7 +419,7 @@ export function AppDesktop() {
 							<path d="M5.6 10c0 .95 1.97 1.7 4.4 1.7s4.4-.75 4.4-1.7" />
 						</g>
 					</svg>
-					<span className="text-[13px] font-semibold">IDB Studio</span>
+					<span className="text-[14px] font-semibold">IDB Studio</span>
 				</div>
 
 				{/* Connection mode */}
@@ -598,7 +598,7 @@ export function AppDesktop() {
 					{origin && connectionMode !== 'webview' && (
 						<span
 							title={`Inspecting ${origin}`}
-							className="text-muted-foreground mr-1 hidden max-w-48 items-center gap-1.5 font-mono text-[11px] xl:flex"
+							className="text-muted-foreground mr-1 hidden max-w-48 items-center gap-1.5 font-mono text-[13px] xl:flex"
 						>
 							<span className="bg-success size-1.5 shrink-0 rounded-full" />
 							<span className="truncate">{origin}</span>
@@ -765,14 +765,14 @@ export function AppDesktop() {
 							open in Chrome, signed in as you.
 						</DialogDescription>
 					</DialogHeader>
-					<ol className="text-muted-foreground marker:text-faint list-decimal space-y-3 pl-4 text-[13px]">
+					<ol className="text-muted-foreground marker:text-faint list-decimal space-y-3 pl-4 text-[14px]">
 						<li>
 							Open <span className={codeChip}>chrome://extensions</span> and turn on{' '}
 							<span className="text-foreground">Developer mode</span>.
 						</li>
 						<li>
 							Click <span className="text-foreground">Load unpacked</span> and choose this folder:
-							<div className="bg-background text-foreground mt-1.5 flex items-center gap-1 rounded-md border py-1 pr-1 pl-2.5 font-mono text-[11px]">
+							<div className="bg-background text-foreground mt-1.5 flex items-center gap-1 rounded-md border py-1 pr-1 pl-2.5 font-mono text-[13px]">
 								<span className="min-w-0 flex-1 truncate" title={companionPath}>
 									{companionPath}
 								</span>
@@ -814,14 +814,14 @@ export function AppDesktop() {
 							Works with any Chrome or Edge window started with remote debugging turned on.
 						</DialogDescription>
 					</DialogHeader>
-					<div className="text-muted-foreground space-y-3 text-[13px]">
+					<div className="text-muted-foreground space-y-3 text-[14px]">
 						<p>
 							Start Chrome with debugging on port{' '}
 							<span className={codeChip}>{cdpPort || '9222'}</span>. Recent versions also need a
 							separate <span className={codeChip}>--user-data-dir</span> if Chrome is already
 							running.
 						</p>
-						<div className="bg-background text-foreground flex items-start gap-2 rounded-md border py-1.5 pr-1 pl-2.5 font-mono text-[11px]">
+						<div className="bg-background text-foreground flex items-start gap-2 rounded-md border py-1.5 pr-1 pl-2.5 font-mono text-[13px]">
 							<Terminal className="text-faint mt-0.5 size-3.5 shrink-0" />
 							<span className="min-w-0 flex-1 break-all">
 								chrome.exe --remote-debugging-port={cdpPort || '9222'}{' '}

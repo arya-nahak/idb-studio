@@ -17,7 +17,7 @@ export function ErrorFooter() {
 	return (
 		<div className="border-destructive/35 bg-popover shadow-popover absolute right-3 bottom-3 left-3 z-50 flex max-h-96 flex-col overflow-hidden rounded-lg border">
 			<div className="flex h-9 shrink-0 items-center justify-between gap-2 pr-1.5 pl-3">
-				<div className="flex min-w-0 items-center gap-2 text-[13px]">
+				<div className="flex min-w-0 items-center gap-2 text-[14px]">
 					<AlertCircle className="text-destructive size-3.5 shrink-0" />
 					<span className="text-destructive font-medium">
 						{errors.length} {errors.length === 1 ? 'error' : 'errors'}

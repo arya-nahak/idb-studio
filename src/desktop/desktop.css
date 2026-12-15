@@ -18,10 +18,13 @@
 		padding: 0;
 		overflow: hidden;
 		font-family: var(--font-ui);
-		font-size: 13px;
 		line-height: 1.45;
 		-webkit-font-smoothing: antialiased;
 		@apply bg-background text-foreground;
+	}
+
+	body {
+		font-size: 14px;
 	}
 
 	::selection {

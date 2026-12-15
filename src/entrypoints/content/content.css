@@ -4,27 +4,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Pixel-based scale: the host page may change the root font-size, which would shrink rem units */
-@theme {
-	--spacing: 4px;
-	--text-xs: 12px;
-	--text-xs--line-height: 16px;
-	--text-sm: 14px;
-	--text-sm--line-height: 20px;
-	--text-base: 16px;
-	--text-base--line-height: 24px;
-	--text-lg: 18px;
-	--text-lg--line-height: 28px;
-	--text-xl: 20px;
-	--text-xl--line-height: 28px;
-	--text-2xl: 24px;
-	--text-2xl--line-height: 32px;
-}
-
 :host {
 	all: initial !important;
 	font-family: var(--font-ui) !important;
-	font-size: 13px !important;
+	font-size: 14px !important;
 	line-height: 1.45 !important;
 }
 

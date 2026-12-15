@@ -90,7 +90,7 @@ export function Database({ dbName, selectedDbType, filterQuery = '' }: Readonly<
 				<Chevron className="text-faint size-3.5 shrink-0" strokeWidth={1.75} />
 				<DbIcon className="text-muted-foreground size-3.5 shrink-0" strokeWidth={1.75} />
 				<span className="truncate font-medium">{dbName}</span>
-				<span className="text-faint ml-auto pl-2 font-mono text-[11px] tabular-nums">
+				<span className="text-faint ml-auto pl-2 font-mono text-[12px] tabular-nums">
 					{tables.length}
 				</span>
 			</button>

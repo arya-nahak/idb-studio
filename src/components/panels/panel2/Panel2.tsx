@@ -154,7 +154,7 @@ export function Panel2() {
 			<div className="bg-background relative flex h-full min-w-0 flex-col">
 				<div className="flex flex-1 flex-col items-center justify-center gap-1 p-6 text-center select-none">
 					<Database className="text-faint mb-2 size-5" strokeWidth={1.5} />
-					<p className="text-foreground text-[13px] font-medium">Nothing selected</p>
+					<p className="text-foreground text-[14px] font-medium">Nothing selected</p>
 					<p className="text-muted-foreground text-xs">
 						Pick an object store or storage area in the sidebar.
 					</p>
